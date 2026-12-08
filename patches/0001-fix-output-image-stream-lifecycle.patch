@@ -1,7 +1,10 @@
 diff --git a/app/src/main/java/com/zhenxiang/superimage/work/RealESRGANWorker.kt b/app/src/main/java/com/zhenxiang/superimage/work/RealESRGANWorker.kt
 --- a/app/src/main/java/com/zhenxiang/superimage/work/RealESRGANWorker.kt
 +++ b/app/src/main/java/com/zhenxiang/superimage/work/RealESRGANWorker.kt
-@@ -293,44 +293,66 @@
+@@ -290,49 +290,71 @@
+         return if (!outputDirCreated) null else outputDir
+     }
+ 
 -    private fun saveOutputImage(bitmap: Bitmap): Uri? {
 -        val outputFileName = inputImageName
 -            .addFileNameSuffix(upscalingModel.fileNameSuffix)
@@ -112,3 +115,5 @@ diff --git a/app/src/main/java/com/zhenxiang/superimage/work/RealESRGANWorker.kt
 +            }
 +        }
 +    }
+ 
+     data class InputData(
