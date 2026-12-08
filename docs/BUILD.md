@@ -48,7 +48,7 @@ The exact Android Gradle Plugin and NDK versions must be read from the pinned so
 
 Recommended host setup: JDK 17 compatible with the Android Gradle Plugin in the pinned source, Android SDK platform 33, Android NDK and CMake installed through Android SDK Manager. The exact NDK version is not asserted here because it must be confirmed from a successful clean build and native toolchain logs.
 
-## 4. Apply the tracked patch series
+## 4. Derivative application version\n\nThe pinned source remains the exact upstream `v1.3.4` commit. The tracked overlay sets the derivative application to `versionName 1.3.5` and `versionCode 135`, and includes the required changelog asset. It also contains a narrowly scoped output-stream/file-cleanup fix. Package ID, minimum/target SDK, ABI filters, model registry, UI and JNI/native architecture remain unchanged.\n\n## 5. Apply the tracked patch series
 
 ```bash
 ./scripts/apply-patches.sh
@@ -56,7 +56,7 @@ Recommended host setup: JDK 17 compatible with the Android Gradle Plugin in the 
 
 Patches are applied only inside the local `upstream/` submodule worktree. The pinned upstream commit remains the immutable reference; the derivative patch set stays in the root repository.
 
-## 5. Build the free release variant
+## 6. Build the free release variant
 
 ```bash
 ./scripts/build-free-release.sh
@@ -75,9 +75,9 @@ Expected APK path:
 upstream/app/build/outputs/apk/free/release/app-free-release.apk
 ```
 
-The build script is provided as a reproducible procedure, not as evidence that the build has already succeeded in this environment.
+The build script is provided as a reproducible procedure, not as evidence that the build has already succeeded. GitHub Actions builds an unsigned release APK and uploads it as an artifact when the build passes.
 
-## 6. Build and validation sequence
+## 7. Build and validation sequence
 
 1. Verify the pinned upstream commit and nested submodules.
 2. Build the unmodified upstream baseline first when investigating regressions.
@@ -88,7 +88,7 @@ The build script is provided as a reproducible procedure, not as evidence that t
 7. Run large-image and low-memory tests; capture crash logs and peak memory.
 8. Record device model, Android API level, ABI, GPU and backend for each validation result.
 
-## 7. Important
+## 8. Important
 
 - Do not commit generated `build/`, local.properties, signing keys, APKs or model binaries into normal Git history.
 - Do not update Gradle, Kotlin, AGP, NDK, MNN, Eigen or model assets as part of an unrelated fix.
