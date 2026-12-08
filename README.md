@@ -2,14 +2,14 @@
 
 **پروژهٔ مستقل اندروید برای بزرگ‌نمایی تصویر با هوش مصنوعی (AI Image Upscaling)**
 
-این مخزن، یک fork/derivative مستقل و خصوصی بر پایهٔ معماری متن‌باز SuperImage نسخهٔ **1.3.4** است. هدف این مرحله، تثبیت baseline فنی، حفظ دقیق معماری موجود و ثبت صریح نواقص و کارهای باقی‌مانده است؛ نه ادعای آماده‌بودن برای انتشار.
+این مخزن، نسخهٔ مستقل و خصوصی برنامهٔ Android مبتنی بر سورس متن‌باز SuperImage است. کد، ماژول‌ها، UI، پردازش Native و مدل‌های نسخهٔ پایه بدون بازطراحی معماری حفظ شده‌اند. هدف این مرحله، تثبیت baseline فنی، حفظ دقیق معماری موجود و ثبت صریح نواقص و کارهای باقی‌مانده است؛ نه ادعای آماده‌بودن برای انتشار.
 
 ## مشخصات baseline
 
 | مشخصه | مقدار |
 |---|---|
 | Package ID پایه | `com.zhenxiang.superimage` |
-| نسخهٔ پایه | `1.3.4 (134)` |
+| نسخهٔ مبنای upstream | `1.3.4 (134)` |\n| نسخهٔ برنامهٔ مشتق‌شده | `1.3.5 (135)` |
 | minSdk / targetSdk / compileSdk | `24 / 33 / 33` |
 | ABI مشاهده‌شده در APK | `arm64-v8a`, `armeabi-v7a` |
 | UI | Kotlin + Jetpack Compose |
@@ -22,7 +22,7 @@
 
 ## ساختار مخزن
 
-- `upstream/` — سورس اصلی SuperImage در قالب Git submodule، دقیقاً pin شده روی commit نسخهٔ 1.3.4.
+- `upstream/` — خود پروژهٔ کامل Android شامل `app/`، ماژول‌های Kotlin، Compose، WorkManager، JNI/C++ و Gradle؛ با تمام submoduleهای MNN، Eigen و مدل‌های Real-ESRGAN، دقیقاً pin شده روی commit نسخهٔ 1.3.4.
 - `docs/ARCHITECTURE.md` — معماری لایه‌ای، اجزای نرم‌افزار و جریان داده.
 - `docs/REVERSE_ENGINEERING.md` — شواهد استخراج‌شده از APK و تطبیق با upstream.
 - `docs/ROADMAP.md` — نواقص، اولویت‌ها و معیار پذیرش.
@@ -44,7 +44,7 @@ cd Salvia-UPSXLR
 ./scripts/build-free-release.sh
 ```
 
-خروجی baseline در مسیر زیر ایجاد می‌شود:
+خروجی APK نسخهٔ جدید (unsigned release) در مسیر زیر ایجاد می‌شود:
 
 ```
 upstream/app/build/outputs/apk/free/release/app-free-release.apk
@@ -54,9 +54,9 @@ upstream/app/build/outputs/apk/free/release/app-free-release.apk
 
 ## وضعیت انتشار
 
-**STATUS: NOT RELEASE READY**
+**STATUS: ENGINEERING BUILD — NOT RELEASE READY**
 
-این مخزن در وضعیت مهندسی و تکمیل قرار دارد. پیش از هر انتشار باید دست‌کم موارد P0 و P1 در [نقشهٔ راه](docs/ROADMAP.md) اصلاح و روی دستگاه واقعی آزمایش شوند. صرفاً موفق‌شدن Gradle build، تأیید عملکرد پردازش تصویر محسوب نمی‌شود.
+این مخزن در وضعیت مهندسی و تکمیل قرار دارد. نسخهٔ هدف کد **135** و نام نسخه **1.3.5** است؛ شناسهٔ برنامه، سطح API، مدل‌ها و معماری اصلی حفظ می‌شوند. پیش از هر انتشار باید دست‌کم موارد P0 و P1 در [نقشهٔ راه](docs/ROADMAP.md) اصلاح و روی دستگاه واقعی آزمایش شوند. صرفاً موفق‌شدن Gradle build، تأیید عملکرد پردازش تصویر محسوب نمی‌شود.
 
 ## اطلاعات مسئولیت و نام‌ها
 
