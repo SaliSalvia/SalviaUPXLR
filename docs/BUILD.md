@@ -75,7 +75,7 @@ Expected APK path:
 upstream/app/build/outputs/apk/free/release/app-free-release.apk
 ```
 
-The build script is provided as a reproducible procedure, not as evidence that the build has already succeeded. GitHub Actions builds an unsigned release APK and uploads it as an artifact when the build passes.
+The build script locates and prints the actual APK produced by Gradle instead of assuming a fixed filename. GitHub Actions builds and uploads the unsigned release APK only after unit tests and release compilation pass.
 
 ## 7. Build and validation sequence
 
@@ -88,7 +88,7 @@ The build script is provided as a reproducible procedure, not as evidence that t
 7. Run large-image and low-memory tests; capture crash logs and peak memory.
 8. Record device model, Android API level, ABI, GPU and backend for each validation result.
 
-## 8. Important
+## 8. Release signing\n\nThe current CI artifact is intentionally unsigned. Do not place a keystore or signing passwords in this repository. A production APK needs a release key provided through a protected local environment or GitHub Actions secrets. Since the application ID is preserved as `com.zhenxiang.superimage`, installing the new APK as an in-place update also requires a signing certificate compatible with the installed application; a different key requires uninstalling the old app before installing the derivative build. The certificate observed in the supplied APK is not a substitute for possession of its signing private key.\n\n## 9. Important
 
 - Do not commit generated `build/`, local.properties, signing keys, APKs or model binaries into normal Git history.
 - Do not update Gradle, Kotlin, AGP, NDK, MNN, Eigen or model assets as part of an unrelated fix.
