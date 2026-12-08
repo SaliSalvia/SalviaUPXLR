@@ -47,21 +47,34 @@ jobs:
           ./scripts/verify-upstream.sh
           ./scripts/apply-patches.sh
 
-      - name: Run unit tests and assemble the actual release APK
+      - name: Run unit tests and assemble release plus debug APKs
         working-directory: upstream
         run: |
           chmod +x gradlew
-          ./gradlew :app:testFreeDebugUnitTest :app:assembleFreeRelease
+          ./gradlew :app:testFreeDebugUnitTest :app:assembleFreeRelease :app:assembleFreeDebug
 
-      - name: Verify the APK against the original application specification
+      - name: Verify the unsigned release APK against the original application specification
         run: |
-          APK_PATH="$(find upstream/app/build/outputs/apk/free/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
-          bash scripts/verify-apk-specs.sh "$APK_PATH"
+          RELEASE_APK="$(find upstream/app/build/outputs/apk/free/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          bash scripts/verify-apk-specs.sh "$RELEASE_APK" release
+
+      - name: Verify the debug-signed APK and original application specifications
+        run: |
+          DEBUG_APK="$(find upstream/app/build/outputs/apk/free/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          bash scripts/verify-apk-specs.sh "$DEBUG_APK" debug
 
       - name: Upload unsigned release APK
         uses: actions/upload-artifact@v4
         with:
           name: Salvia-UPSXLR-v1.3.5-unsigned
           path: upstream/app/build/outputs/apk/free/release/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload debug-signed APK for device testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: Salvia-UPSXLR-v1.3.5-debug-signed
+          path: upstream/app/build/outputs/apk/free/debug/*.apk
           if-no-files-found: error
           retention-days: 14
