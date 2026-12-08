@@ -54,7 +54,7 @@ upstream/app/build/outputs/apk/free/release/app-free-release.apk
 
 ## وضعیت انتشار
 
-<badge>NOT RELEASE READY</badge>
+**STATUS: NOT RELEASE READY**
 
 این مخزن در وضعیت مهندسی و تکمیل قرار دارد. پیش از هر انتشار باید دست‌کم موارد P0 و P1 در [نقشهٔ راه](docs/ROADMAP.md) اصلاح و روی دستگاه واقعی آزمایش شوند. صرفاً موفق‌شدن Gradle build، تأیید عملکرد پردازش تصویر محسوب نمی‌شود.
 
