@@ -1,0 +1,26 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Signing material and private configuration
+*.jks
+*.keystore
+keystore.properties
+key.properties
+secrets.properties
+.env
+.env.*
+
+# Large build outputs and local APK copies
+*.apk
+*.aab
+*.apks
+*.dex
+*.hprof
+
+# Local submodule patch worktrees
+upstream/.gradle/
