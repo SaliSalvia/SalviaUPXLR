@@ -13,9 +13,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      ANDROID_HOME: ${{ env.ANDROID_HOME || '/usr/local/lib/android/sdk' }}
-      ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME || '/usr/local/lib/android/sdk' }}
     steps:
       - name: Checkout the exact source and all pinned native/model submodules
         uses: actions/checkout@v4
@@ -28,11 +25,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install only the Android SDK packages required by the pinned app
+      - name: Locate Android SDK and install required packages
         shell: bash
         run: |
           set -euo pipefail
-          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager -print -quit)"
           if [ -z "$SDKMANAGER" ]; then
             echo "sdkmanager was not found under $SDK_ROOT/cmdline-tools" >&2
@@ -41,7 +40,7 @@ jobs:
           mkdir -p "$HOME/.android"
           touch "$HOME/.android/repositories.cfg"
           yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
-          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "platforms;android-33" "cmake;3.22.1"
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "platforms;android-33" "build-tools;33.0.2" "platform-tools" "cmake;3.22.1"
 
       - name: Verify exact upstream revision and apply derivative patches
         run: |
