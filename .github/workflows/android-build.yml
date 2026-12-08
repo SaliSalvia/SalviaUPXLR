@@ -1,13 +1,11 @@
 name: Android baseline build
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
   pull_request:
-    paths:
-      - ".gitmodules"
-      - "patches/**"
-      - "scripts/**"
-      - "upstream"
 
 jobs:
   build:
@@ -26,6 +24,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+
+      - name: Install Android platform and CMake required by the pinned source
+        run: sdkmanager "platforms;android-33" "cmake;3.22.1"
 
       - name: Verify source pin and apply overlays
         run: |
