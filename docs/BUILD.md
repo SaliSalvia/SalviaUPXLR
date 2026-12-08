@@ -42,11 +42,11 @@ The upstream v1.3.4 source records:
 | minSdk | 24 |
 | Java/Kotlin bytecode target | 1.8 |
 | Native language | C++17 |
-| CMake minimum | 3.18.1 |
+| CMake required by Real-ESRGAN module | 3.22.1 |\n| NDK default selected by AGP 7.3.0 | 23.1.7779620 |
 
-The exact Android Gradle Plugin and NDK versions must be read from the pinned source/build environment; do not guess or silently upgrade them.
+The exact Android Gradle Plugin is declared in `buildSrc/build.gradle.kts` as 7.3.0. The Real-ESRGAN Android module requests CMake 3.22.1. Since no explicit `ndkVersion` is set, AGP 7.3.0 selects its documented default NDK 23.1.7779620. Keep these versions pinned for the v1.3.5 baseline.
 
-Recommended host setup: JDK 17 compatible with the Android Gradle Plugin in the pinned source, Android SDK platform 33, Android NDK and CMake installed through Android SDK Manager. The exact NDK version is not asserted here because it must be confirmed from a successful clean build and native toolchain logs.
+Recommended host setup for this baseline: JDK 11, Android SDK platform 33, Build Tools 33.0.2, NDK 23.1.7779620 and CMake 3.22.1, installed through Android SDK Manager.
 
 ## 4. Derivative application version\n\nThe pinned source remains the exact upstream `v1.3.4` commit. The tracked overlay sets the derivative application to `versionName 1.3.5` and `versionCode 135`, and includes the required changelog asset. It also contains a narrowly scoped output-stream/file-cleanup fix. Package ID, minimum/target SDK, ABI filters, model registry, UI and JNI/native architecture remain unchanged.\n\n## 5. Apply the tracked patch series
 
