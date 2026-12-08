@@ -9,7 +9,8 @@
 | مشخصه | مقدار |
 |---|---|
 | Package ID پایه | `com.zhenxiang.superimage` |
-| نسخهٔ مبنای upstream | `1.3.4 (134)` |\n| نسخهٔ برنامهٔ مشتق‌شده | `1.3.5 (135)` |
+| نسخهٔ مبنای upstream | `1.3.4 (134)` |
+| نسخهٔ برنامهٔ مشتق‌شده | `1.3.5 (135)` |
 | minSdk / targetSdk / compileSdk | `24 / 33 / 33` |
 | ABI مشاهده‌شده در APK | `arm64-v8a`, `armeabi-v7a` |
 | UI | Kotlin + Jetpack Compose |
