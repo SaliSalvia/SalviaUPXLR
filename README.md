@@ -1,74 +1,108 @@
+<div align="center">
+
 # Salvia-UPSXLR
+### پروژه مهندسی و تثبیت خط پایه بزرگ‌نمایی تصویر با هوش مصنوعی
 
-**پروژهٔ مستقل اندروید برای بزرگ‌نمایی تصویر با هوش مصنوعی (AI Image Upscaling)**
+**محیط اندرویدی مبتنی بر SuperImage برای بررسی و توسعه مسیر پردازش تصویر با مدل‌های Real-ESRGAN و Runtime بومی.**
 
-این مخزن، نسخهٔ مستقل و خصوصی برنامهٔ Android مبتنی بر سورس متن‌باز SuperImage است. کد، ماژول‌ها، UI، پردازش Native و مدل‌های نسخهٔ پایه بدون بازطراحی معماری حفظ شده‌اند. سورس Android در submodule با clone بازگشتی دریافت می‌شود و مستقیماً در Android Studio از پوشهٔ `upstream/` باز می‌شود. هدف این مرحله، تثبیت baseline فنی، حفظ دقیق معماری موجود و ثبت صریح نواقص و کارهای باقی‌مانده است؛ نه ادعای آماده‌بودن برای انتشار.
+![Android](https://img.shields.io/badge/Android-Kotlin%20%7C%20Compose-3DDC84?logo=android&logoColor=white)
+![Native](https://img.shields.io/badge/Native-C%2B%2B17-00599C?logo=cplusplus&logoColor=white)
+![Models](https://img.shields.io/badge/Models-Real--ESRGAN-7F52FF)
+![License](https://img.shields.io/badge/Upstream-GPL--3.0-blue)
 
-## مشخصات baseline
+</div>
 
-| مشخصه | مقدار |
+---
+
+## معرفی
+
+**Salvia-UPSXLR** یک مخزن خصوصی برای تثبیت، مستندسازی و توسعه کنترل‌شده یک برنامه اندرویدی بزرگ‌نمایی تصویر با هوش مصنوعی است. خط پایه پروژه از سورس متن‌باز **SuperImage** استفاده می‌کند و ساختار Android، ماژول‌های پردازش Native، مدل‌ها و وابستگی‌های اصلی را از طریق Submoduleهای نسخه‌بندی‌شده نگهداری می‌کند.
+
+هدف این مرحله، حفظ قابلیت بازتولید Build و ثبت دقیق وضعیت upstream و تغییرات اختصاصی است؛ این مخزن در README فعلی خود را محصول مستقل آماده انتشار معرفی نمی‌کند.
+
+## خط پایه فنی
+
+| مشخصه | مقدار مستندشده |
 |---|---|
-| Package ID پایه | `com.zhenxiang.superimage` |
-| نسخهٔ مبنای upstream | `1.3.4 (134)` |
-| نسخهٔ برنامهٔ مشتق‌شده | `1.3.5 (135)` |
-| minSdk / targetSdk / compileSdk | `24 / 33 / 33` |
-| ABI مشاهده‌شده در APK | `arm64-v8a`, `armeabi-v7a` |
-| UI | Kotlin + Jetpack Compose |
-| کار پس‌زمینه | AndroidX WorkManager |
-| مدل‌ها | Real-ESRGAN ×2، ×4، ×4 Anime |
-| Native runtime | C++17 + JNI + MNN + Eigen |
-| GPU backend | Vulkan با fallback تعریف‌شدهٔ OpenCL |
-| فرمت خروجی پایه | PNG / JPEG |
-| مجوز upstream | GNU GPL v3.0 |
+| برنامه مبنا | SuperImage نسخه 1.3.4 |
+| نسخه مشتق‌شده ثبت‌شده | 1.3.5 |
+| Package ID پایه | com.zhenxiang.superimage |
+| حداقل / هدف / Compile SDK | 24 / 33 / 33 |
+| ABI مشاهده‌شده | arm64-v8a و armeabi-v7a |
+| رابط کاربری | Kotlin و Jetpack Compose |
+| پردازش پس‌زمینه | AndroidX WorkManager |
+| مدل‌ها | Real-ESRGAN ×2، ×4 و ×4 Anime |
+| Native Runtime | C++17، JNI، MNN و Eigen |
+| مسیر شتاب‌دهی | Vulkan با مسیر جایگزین تعریف‌شده OpenCL |
+| خروجی | PNG و JPEG |
 
-## ساختار مخزن
+این جدول خط پایه ثبت‌شده در مخزن را توصیف می‌کند؛ پشتیبانی واقعی هر قابلیت باید با Submoduleها، تنظیمات Build و آزمون روی دستگاه تأیید شود.
 
-- `upstream/` — خود پروژهٔ کامل Android شامل `app/`، ماژول‌های Kotlin، Compose، WorkManager، JNI/C++ و Gradle؛ با تمام submoduleهای MNN، Eigen و مدل‌های Real-ESRGAN، دقیقاً pin شده روی commit نسخهٔ 1.3.4.
-- `docs/ARCHITECTURE.md` — معماری لایه‌ای، اجزای نرم‌افزار و جریان داده.
-- `docs/REVERSE_ENGINEERING.md` — شواهد استخراج‌شده از APK و تطبیق با upstream.
-- `docs/ROADMAP.md` — نواقص، اولویت‌ها و معیار پذیرش.
-- `docs/BUILD.md` — راه‌اندازی submoduleها و build baseline.
-- `docs/PRIVACY.md` — رفتار telemetry و تصمیم‌های حریم خصوصی.
-- `patches/` — اصلاحات قابل‌ردیابی که روی سورس pin‌شده اعمال می‌شوند.
-- `scripts/` — bootstrap، اعمال patch و build.
-- `artifacts/` — فقط metadata و hash فایل مبنا؛ فایل APK حجیم در Git history قرار نمی‌گیرد.
+## معماری مخزن
 
-> کد کامل upstream پس از clone با submodule در مسیر `upstream/` در دسترس خواهد بود. تغییرات اختصاصی این مخزن در `patches/` نگهداری می‌شوند تا baseline اصلی دست‌نخورده و قابل‌مقایسه بماند.
+~~~text
+Salvia-UPSXLR/
+├── upstream/                 # سورس Android در Submodule
+├── docs/
+│   ├── ARCHITECTURE.md       # معماری و جریان داده
+│   ├── REVERSE_ENGINEERING.md# تطبیق شواهد APK و سورس
+│   ├── ROADMAP.md            # نواقص و معیار پذیرش
+│   ├── BUILD.md              # راهنمای آماده‌سازی و Build
+│   └── PRIVACY.md            # حریم خصوصی و تله‌متری
+├── patches/                  # تغییرات قابل ردیابی
+├── scripts/                  # Bootstrap و Build
+└── artifacts/                # فراداده و شواهد Build
+~~~
 
-## شروع کار
+## آماده‌سازی سورس
 
-```bash
+برای دریافت مخزن و Submoduleها:
+
+~~~bash
 git clone --recurse-submodules https://github.com/SaliSalvia/Salvia-UPSXLR.git
 cd Salvia-UPSXLR
-./scripts/verify-upstream.sh
-./scripts/apply-patches.sh
-./scripts/build-free-release.sh
-```
+git submodule update --init --recursive
+~~~
 
-خروجی APK نسخهٔ جدید (unsigned release، تا زمان تعریف کلید امضای شخصی) در پوشهٔ زیر ایجاد می‌شود:
+برای به‌روزرسانی Submoduleها، نسخه و Commit موردنظر را قبل از ثبت تغییر بررسی کنید. به‌روزرسانی بدون Pin کردن نسخه می‌تواند قابلیت بازتولید Build را از بین ببرد.
 
-```
-upstream/app/build/outputs/apk/free/release/
-```
+## ساخت برنامه
 
-جزئیات محیط build، وابستگی‌های native و وضعیت پشتیبانی سخت‌افزار در [راهنمای build](docs/BUILD.md) آمده است.
+راهنمای دقیق ابزارها، نسخه NDK، CMake، SDK و مراحل ساخت در فایل docs/BUILD.md قرار دارد. پروژه بر پایه Gradle و Android Studio ساخته می‌شود و سورس اصلی برنامه از مسیر upstream در دسترس قرار می‌گیرد.
 
-## وضعیت انتشار
+هر Patch باید مستقل، قابل بازبینی و سازگار با نسخه دقیق upstream باشد. تغییر مستقیم در Submodule بدون ثبت Commit و منشأ آن توصیه نمی‌شود.
 
-**STATUS: ENGINEERING BUILD — NOT RELEASE READY**
+## راهبرد توسعه
 
-این مخزن در وضعیت مهندسی و تکمیل قرار دارد. نسخهٔ هدف کد **135** و نام نسخه **1.3.5** است؛ شناسهٔ برنامه، سطح API، مدل‌ها و معماری اصلی حفظ می‌شوند. پیش از هر انتشار باید دست‌کم موارد P0 و P1 در [نقشهٔ راه](docs/ROADMAP.md) اصلاح و روی دستگاه واقعی آزمایش شوند. صرفاً موفق‌شدن Gradle build، تأیید عملکرد پردازش تصویر محسوب نمی‌شود.
+اولویت‌های فنی این مخزن عبارت‌اند از:
 
-## اطلاعات مسئولیت و نام‌ها
+1. تثبیت Build قابل بازتولید برای خط پایه.
+2. مستندسازی جریان تصویر از UI تا JNI و Runtime پردازش.
+3. ثبت دقیق تفاوت‌های APK مبنا با سورس و Patchها.
+4. بررسی حافظه، عملکرد و پایداری پردازش روی دستگاه واقعی.
+5. ارزیابی جداگانه مسیر CPU و GPU و رفتار Fallback.
+6. بررسی حریم خصوصی، تله‌متری و مجوزهای وابستگی‌ها.
+7. تعیین معیار پذیرش برای هر قابلیت پیش از اعلام آمادگی انتشار.
 
-- Maintainer:
-- Contributors:
-- Organization:
-- Product display name:
-- Support contact:
+## وضعیت و محدودیت‌ها
 
-فیلدهای بالا عمداً خالی نگه داشته شده‌اند.
+- این مخزن در وضعیت **تثبیت خط پایه و توسعه** توصیف شده است، نه انتشار نهایی تأییدشده.
+- وجود مدل یا Backend در ساختار پروژه، تضمین‌کننده فعال‌شدن آن روی هر دستگاه نیست.
+- عملکرد GPU به پشتیبانی درایور، ABI، دستگاه و نسخه وابستگی‌ها وابسته است.
+- پیش از مقایسه کیفیت، ورودی و خروجی باید با تنظیمات یکسان و معیارهای قابل تکرار ارزیابی شوند.
 
-## مجوز و منشأ
+## حقوق مؤلف و مجوز
 
-این پروژه از سورس عمومی [Lucchetto/SuperImage](https://github.com/Lucchetto/SuperImage)، tag `v1.3.4`، مشتق شده است. اعلان‌های copyright و مجوز اصلی باید حفظ شوند. فایل کامل مجوز در [LICENSE](LICENSE) و جزئیات منشأ در [UPSTREAM.md](UPSTREAM.md) ثبت شده‌اند.
+این پروژه مبتنی بر سورس متن‌باز SuperImage با مجوز GNU GPL v3.0 است. حفظ اعلان‌های حقوق مؤلف، مجوز GPL، اعلان‌های وابستگی و شرایط بازتوزیع الزامی است. تغییرات اختصاصی نباید مالکیت کد بالادستی را به‌اشتباه به سازنده این مخزن نسبت دهند.
+
+برای جزئیات، فایل LICENSE و اسناد upstream را بررسی کنید. این مخزن خصوصی است و انتشار آن یا خروجی‌های مشتق‌شده باید با بررسی مجوز و سیاست انتشار انجام شود.
+
+---
+
+<div align="center">
+
+**Salvia-UPSXLR — تثبیت فنی پیش از توسعه محصول؛ با منشأ کد و وضعیت شواهد روشن.**
+
+مخزن خصوصی: [SaliSalvia/Salvia-UPSXLR](https://github.com/SaliSalvia/Salvia-UPSXLR)
+
+</div>
