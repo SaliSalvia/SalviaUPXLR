@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Scale is per dimension: the model turns one pixel into scale x scale pixels -->
+    <string name="x2_plus_model_label">2× Plus</string>
+    <string name="x4_plus_model_label">4× Plus</string>
+    <string name="x4_plus_anime_model_label">4× Anime</string>
+</resources>

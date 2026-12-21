@@ -1,0 +1,7 @@
+A full rebuild of Salvia.
+- New, lighter interface with a calm sage palette and Persian support
+- Dark and light themes follow the system by default
+- Results land in Pictures/Salvia and are hidden until fully written
+- Clear errors for low memory, unsupported devices and unreadable files
+- Shared images open directly in the app
+- Smaller APK, fewer dependencies and faster start-up

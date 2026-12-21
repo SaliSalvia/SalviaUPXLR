@@ -1,0 +1,70 @@
+Checking whether the ASM compiler is GNU using "--version" did not match "(GNU assembler)|(GCC)|(Free Software Foundation)":
+Android (7714059, based on r416183c1) clang version 12.0.8 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /tmp/toolchain/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/bin
+Performing C SOURCE FILE Test CMAKE_HAVE_LIBC_PTHREAD failed with the following output:
+Change Dir: /workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/android/.cxx/Debug/5n6s6x6s/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/tmp/toolchain/sdk/cmake/3.22.1/bin/ninja cmTC_0f2fd && [1/2] Building C object CMakeFiles/cmTC_0f2fd.dir/src.c.o
+/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/android/.cxx/Debug/5n6s6x6s/arm64-v8a/CMakeFiles/CMakeTmp/src.c:13:3: warning: implicit declaration of function 'pthread_cancel' is invalid in C99 [-Wimplicit-function-declaration]
+  pthread_cancel(thread);
+  ^
+1 warning generated.
+[2/2] Linking C executable cmTC_0f2fd
+FAILED: cmTC_0f2fd 
+: && /tmp/toolchain/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/tmp/toolchain/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fexceptions -std=gnu99 -g  -O2 -g -DNDEBUG -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--fatal-warnings -Qunused-arguments -Wl,--no-undefined  -Wl,--gc-sections CMakeFiles/cmTC_0f2fd.dir/src.c.o -o cmTC_0f2fd  -latomic -lm && :
+ld: error: undefined symbol: pthread_cancel
+>>> referenced by src.c:13
+>>>               CMakeFiles/cmTC_0f2fd.dir/src.c.o:(main)
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+#include <pthread.h>
+
+static void* test_func(void* data)
+{
+  return data;
+}
+
+int main(void)
+{
+  pthread_t thread;
+  pthread_create(&thread, NULL, test_func, NULL);
+  pthread_detach(thread);
+  pthread_cancel(thread);
+  pthread_join(thread, NULL);
+  pthread_atfork(NULL, NULL, NULL);
+  pthread_exit(NULL);
+
+  return 0;
+}
+
+Determining if the function pthread_create exists in the pthreads failed with the following output:
+Change Dir: /workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/android/.cxx/Debug/5n6s6x6s/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/tmp/toolchain/sdk/cmake/3.22.1/bin/ninja cmTC_81fd4 && [1/2] Building C object CMakeFiles/cmTC_81fd4.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_81fd4
+FAILED: cmTC_81fd4 
+: && /tmp/toolchain/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/tmp/toolchain/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fexceptions -std=gnu99 -g -DCHECK_FUNCTION_EXISTS=pthread_create -O2 -g -DNDEBUG -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--fatal-warnings -Qunused-arguments -Wl,--no-undefined  -Wl,--gc-sections CMakeFiles/cmTC_81fd4.dir/CheckFunctionExists.c.o -o cmTC_81fd4  -lpthreads   -latomic -lm && :
+ld: error: unable to find library -lpthreads
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+ninja: build stopped: subcommand failed.
+
+
+
+Determining if the function pthread_create exists in the pthread failed with the following output:
+Change Dir: /workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/android/.cxx/Debug/5n6s6x6s/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/tmp/toolchain/sdk/cmake/3.22.1/bin/ninja cmTC_c0285 && [1/2] Building C object CMakeFiles/cmTC_c0285.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_c0285
+FAILED: cmTC_c0285 
+: && /tmp/toolchain/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/tmp/toolchain/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fexceptions -std=gnu99 -g -DCHECK_FUNCTION_EXISTS=pthread_create -O2 -g -DNDEBUG -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--fatal-warnings -Qunused-arguments -Wl,--no-undefined  -Wl,--gc-sections CMakeFiles/cmTC_c0285.dir/CheckFunctionExists.c.o -o cmTC_c0285  -lpthread   -latomic -lm && :
+ld: error: unable to find library -lpthread
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+ninja: build stopped: subcommand failed.
+
+
+

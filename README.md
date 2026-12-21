@@ -1,74 +1,41 @@
-# Salvia-UPSXLR
+# Salvia UPSXLR
 
-**پروژهٔ مستقل اندروید برای بزرگ‌نمایی تصویر با هوش مصنوعی (AI Image Upscaling)**
+Salvia is an Android app that enlarges and sharpens photos on the phone with
+[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) and
+[MNN](https://github.com/alibaba/MNN). Nothing is uploaded. The work runs in a
+background job and the result lands in `Pictures/Salvia`.
 
-این مخزن، نسخهٔ مستقل و خصوصی برنامهٔ Android مبتنی بر سورس متن‌باز SuperImage است. کد، ماژول‌ها، UI، پردازش Native و مدل‌های نسخهٔ پایه بدون بازطراحی معماری حفظ شده‌اند. سورس Android در submodule با clone بازگشتی دریافت می‌شود و مستقیماً در Android Studio از پوشهٔ `upstream/` باز می‌شود. هدف این مرحله، تثبیت baseline فنی، حفظ دقیق معماری موجود و ثبت صریح نواقص و کارهای باقی‌مانده است؛ نه ادعای آماده‌بودن برای انتشار.
+## Features
 
-## مشخصات baseline
+- Three models: 2× Plus, 4× Plus and 4× Plus Anime
+- PNG or JPEG output
+- Progress and result notifications, cancel and retry
+- Light, dark and system themes
+- English and Persian (RTL) interface
+- Receives images shared from other apps
 
-| مشخصه | مقدار |
-|---|---|
-| Package ID پایه | `com.zhenxiang.superimage` |
-| نسخهٔ مبنای upstream | `1.3.4 (134)` |
-| نسخهٔ برنامهٔ مشتق‌شده | `1.3.5 (135)` |
-| minSdk / targetSdk / compileSdk | `24 / 33 / 33` |
-| ABI مشاهده‌شده در APK | `arm64-v8a`, `armeabi-v7a` |
-| UI | Kotlin + Jetpack Compose |
-| کار پس‌زمینه | AndroidX WorkManager |
-| مدل‌ها | Real-ESRGAN ×2، ×4، ×4 Anime |
-| Native runtime | C++17 + JNI + MNN + Eigen |
-| GPU backend | Vulkan با fallback تعریف‌شدهٔ OpenCL |
-| فرمت خروجی پایه | PNG / JPEG |
-| مجوز upstream | GNU GPL v3.0 |
+## Build
 
-## ساختار مخزن
-
-- `upstream/` — خود پروژهٔ کامل Android شامل `app/`، ماژول‌های Kotlin، Compose، WorkManager، JNI/C++ و Gradle؛ با تمام submoduleهای MNN، Eigen و مدل‌های Real-ESRGAN، دقیقاً pin شده روی commit نسخهٔ 1.3.4.
-- `docs/ARCHITECTURE.md` — معماری لایه‌ای، اجزای نرم‌افزار و جریان داده.
-- `docs/REVERSE_ENGINEERING.md` — شواهد استخراج‌شده از APK و تطبیق با upstream.
-- `docs/ROADMAP.md` — نواقص، اولویت‌ها و معیار پذیرش.
-- `docs/BUILD.md` — راه‌اندازی submoduleها و build baseline.
-- `docs/PRIVACY.md` — رفتار telemetry و تصمیم‌های حریم خصوصی.
-- `patches/` — اصلاحات قابل‌ردیابی که روی سورس pin‌شده اعمال می‌شوند.
-- `scripts/` — bootstrap، اعمال patch و build.
-- `artifacts/` — فقط metadata و hash فایل مبنا؛ فایل APK حجیم در Git history قرار نمی‌گیرد.
-
-> کد کامل upstream پس از clone با submodule در مسیر `upstream/` در دسترس خواهد بود. تغییرات اختصاصی این مخزن در `patches/` نگهداری می‌شوند تا baseline اصلی دست‌نخورده و قابل‌مقایسه بماند.
-
-## شروع کار
+The APK is built by GitHub Actions. See [docs/BUILD.md](docs/BUILD.md) for the
+local steps and the workflow details.
 
 ```bash
-git clone --recurse-submodules https://github.com/SaliSalvia/Salvia-UPSXLR.git
-cd Salvia-UPSXLR
-./scripts/verify-upstream.sh
-./scripts/apply-patches.sh
-./scripts/build-free-release.sh
+./gradlew :app:assembleDebug
 ```
 
-خروجی APK نسخهٔ جدید (unsigned release، تا زمان تعریف کلید امضای شخصی) در پوشهٔ زیر ایجاد می‌شود:
+## Layout
 
-```
-upstream/app/build/outputs/apk/free/release/
-```
+| Path | What it holds |
+| --- | --- |
+| `app/` | Android app: UI, view model, worker, settings |
+| `realesrgan/android/` | Kotlin wrapper for the native library |
+| `realesrgan/core/` | C++ upscaling code and JNI bridge |
+| `shared/` | Models shared between modules |
+| `common-models/` | Small shared helpers |
+| `docs/` | Architecture, build and privacy notes |
 
-جزئیات محیط build، وابستگی‌های native و وضعیت پشتیبانی سخت‌افزار در [راهنمای build](docs/BUILD.md) آمده است.
+## Credits
 
-## وضعیت انتشار
-
-**STATUS: ENGINEERING BUILD — NOT RELEASE READY**
-
-این مخزن در وضعیت مهندسی و تکمیل قرار دارد. نسخهٔ هدف کد **135** و نام نسخه **1.3.5** است؛ شناسهٔ برنامه، سطح API، مدل‌ها و معماری اصلی حفظ می‌شوند. پیش از هر انتشار باید دست‌کم موارد P0 و P1 در [نقشهٔ راه](docs/ROADMAP.md) اصلاح و روی دستگاه واقعی آزمایش شوند. صرفاً موفق‌شدن Gradle build، تأیید عملکرد پردازش تصویر محسوب نمی‌شود.
-
-## اطلاعات مسئولیت و نام‌ها
-
-- Maintainer:
-- Contributors:
-- Organization:
-- Product display name:
-- Support contact:
-
-فیلدهای بالا عمداً خالی نگه داشته شده‌اند.
-
-## مجوز و منشأ
-
-این پروژه از سورس عمومی [Lucchetto/SuperImage](https://github.com/Lucchetto/SuperImage)، tag `v1.3.4`، مشتق شده است. اعلان‌های copyright و مجوز اصلی باید حفظ شوند. فایل کامل مجوز در [LICENSE](LICENSE) و جزئیات منشأ در [UPSTREAM.md](UPSTREAM.md) ثبت شده‌اند.
+Based on [SuperImage](https://github.com/Lucchetto/SuperImage) by Zhenxiang Chen
+(GPL-3.0). Real-ESRGAN by Xintao Wang. MNN by Alibaba. This fork keeps the
+same licence; see [LICENSE](LICENSE).
