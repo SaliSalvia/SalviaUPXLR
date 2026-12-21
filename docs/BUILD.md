@@ -9,7 +9,7 @@
 ## Clone
 
 ```bash
-git clone --recurse-submodules https://github.com/SaliSalvia/Salvia-UPSXLR.git
+git clone --recurse-submodules https://github.com/SaliSalvia/SalviaUPXLR.git
 ```
 
 For an existing clone:

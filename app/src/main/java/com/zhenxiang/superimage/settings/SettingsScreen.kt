@@ -34,7 +34,7 @@ import com.zhenxiang.superimage.ui.SectionLabel
 import com.zhenxiang.superimage.ui.ValueRow
 import com.zhenxiang.superimage.utils.IntentUtils
 
-private const val PROJECT_URL = "https://github.com/SaliSalvia/Salvia-UPSXLR"
+private const val PROJECT_URL = "https://github.com/SaliSalvia/SalviaUPXLR"
 
 @Composable
 fun SettingsScreen(
