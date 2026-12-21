@@ -39,3 +39,44 @@ local steps and the workflow details.
 Based on [SuperImage](https://github.com/Lucchetto/SuperImage) by Zhenxiang Chen
 (GPL-3.0). Real-ESRGAN by Xintao Wang. MNN by Alibaba. This fork keeps the
 same licence; see [LICENSE](LICENSE).
+
+---
+
+## سالویا UPSXLR
+
+سالویا یک برنامهٔ اندروید برای بزرگ‌نمایی و واضح‌تر کردن عکس‌ها روی خود گوشی است.
+پردازش با Real-ESRGAN و MNN انجام می‌شود. هیچ تصویری به اینترنت فرستاده نمی‌شود.
+نتیجه در پوشهٔ `Pictures/Salvia` ذخیره می‌شود.
+
+### امکانات
+
+- سه مدل: ۲× Plus، ۴× Plus و ۴× Anime
+- خروجی PNG یا JPEG
+- نمایش پیشرفت در نوتیفیکیشن، با امکان لغو و تلاش دوباره
+- تم روشن، تیره و هم‌راه با سیستم
+- رابط کاربری انگلیسی و فارسی (راست‌به‌چپ)
+- دریافت عکس از برنامه‌های دیگر با «اشتراک‌گذاری»
+
+### ساخت
+
+فایل APK با GitHub Actions ساخته می‌شود. برای ساخت محلی:
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+### ساختار
+
+| مسیر | محتوا |
+| --- | --- |
+| `app/` | رابط کاربری، ViewModel، کارگر پس‌زمینه و تنظیمات |
+| `realesrgan/android/` | پوشش کاتلین برای کتابخانهٔ بومی |
+| `realesrgan/core/` | کد C++ و پل JNI |
+| `shared/` و `common-models/` | مدل‌های مشترک |
+| `docs/` | معماری، ساخت و حریم خصوصی |
+
+### اعتبارها
+
+این پروژه بر پایهٔ [SuperImage](https://github.com/Lucchetto/SuperImage) ساخته شده
+(Chen Zhenxiang، پروانهٔ GPL-3.0). Real-ESRGAN از Xintao Wang و MNN از Alibaba است.
+پروانهٔ این مخزن هم GPL-3.0 است؛ [LICENSE](LICENSE) را ببینید.

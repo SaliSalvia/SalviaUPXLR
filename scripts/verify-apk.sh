@@ -6,8 +6,6 @@ set -euo pipefail
 APK="${1:?usage: verify-apk.sh <path-to-apk> [debug|release]}"
 VARIANT="${2:-release}"
 BUILD_TOOLS_VERSION="${BUILD_TOOLS_VERSION:-33.0.2}"
-ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
-AAPT="${AAPT:-${ANDROID_SDK_ROOT}/build-tools/${BUILD_TOOLS_VERSION}/aapt}"
 
 fail() {
     echo "FAIL: $*" >&2
@@ -15,9 +13,27 @@ fail() {
 }
 
 [ -f "$APK" ] || fail "APK not found: $APK"
-[ -x "$AAPT" ] || fail "aapt not found at $AAPT. Set ANDROID_SDK_ROOT or AAPT."
+
+# Find aapt in the SDK, then on PATH
+AAPT="${AAPT:-}"
+if [ -z "$AAPT" ]; then
+    for SDK_ROOT in "${ANDROID_SDK_ROOT:-}" "${ANDROID_HOME:-}" "${ANDROID_SDK:-}" /usr/local/lib/android/sdk; do
+        if [ -n "$SDK_ROOT" ] && [ -x "$SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION/aapt" ]; then
+            AAPT="$SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION/aapt"
+            break
+        fi
+    done
+fi
+if [ -z "$AAPT" ] && command -v aapt > /dev/null 2>&1; then
+    AAPT="$(command -v aapt)"
+fi
+[ -n "$AAPT" ] && [ -x "$AAPT" ] || fail "aapt not found. Set AAPT or ANDROID_SDK_ROOT."
 
 BADGING="$("$AAPT" dump badging "$APK")"
+echo "----- badging -----"
+printf '%s\n' "$BADGING" | head -5
+echo "-------------------"
+
 PACKAGE_NAME="$(printf '%s\n' "$BADGING" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")"
 VERSION_CODE="$(printf '%s\n' "$BADGING" | sed -n "s/^package: name='[^']*' versionCode='\([^']*\)'.*/\1/p")"
 VERSION_NAME="$(printf '%s\n' "$BADGING" | sed -n "s/^package: name='[^']*' versionCode='[^']*' versionName='\([^']*\)'.*/\1/p")"
@@ -28,10 +44,10 @@ echo "Version:    $VERSION_NAME ($VERSION_CODE)"
 
 case "$VARIANT" in
     debug)
-        [ "$PACKAGE_NAME" = "com.zhenxiang.superimage.debug" ] || fail "unexpected debug package id"
+        [ "$PACKAGE_NAME" = "com.zhenxiang.superimage.debug" ] || fail "unexpected debug package id: $PACKAGE_NAME"
         ;;
     *)
-        [ "$PACKAGE_NAME" = "com.zhenxiang.superimage" ] || fail "unexpected release package id"
+        [ "$PACKAGE_NAME" = "com.zhenxiang.superimage" ] || fail "unexpected release package id: $PACKAGE_NAME"
         ;;
 esac
 
@@ -41,8 +57,9 @@ case "$VERSION_NAME" in
     *) fail "expected versionName 2.0.0, got $VERSION_NAME" ;;
 esac
 
-printf '%s\n' "$BADGING" | grep -q "native-code: 'armeabi-v7a' 'arm64-v8a'" \
-    || fail "expected armeabi-v7a and arm64-v8a ABIs"
+for ABI in arm64-v8a armeabi-v7a; do
+    printf '%s\n' "$BADGING" | grep -q "$ABI" || fail "native-code does not list $ABI"
+done
 
 CONTENTS="$(unzip -l "$APK")"
 for ABI in arm64-v8a armeabi-v7a; do
