@@ -1,0 +1,84 @@
+<resources>
+    <string name="app_name">Salvia</string>
+    <string name="app_tagline">UPSXLR</string>
+
+    <string name="time_unit_space">\u0020</string>
+    <string name="word_space">\u0020</string>
+    <plurals name="hour">
+        <item quantity="one">hour</item>
+        <item quantity="other">hours</item>
+    </plurals>
+    <plurals name="minute">
+        <item quantity="one">min</item>
+        <item quantity="other">mins</item>
+    </plurals>
+    <plurals name="second">
+        <item quantity="one">sec</item>
+        <item quantity="other">secs</item>
+    </plurals>
+
+    <string name="open">Open</string>
+    <string name="retry">Retry</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+
+    <string name="empty_preview_title">No image yet</string>
+    <string name="empty_preview_hint">Pick a photo and Salvia will sharpen it with Real-ESRGAN.</string>
+    <string name="choose_image">Choose image</string>
+    <string name="change_image">Change</string>
+    <string name="upscale_label">Upscale</string>
+    <string name="untitled_image">image</string>
+
+    <string name="model_section">Model</string>
+    <string name="format_section">Format</string>
+    <string name="original_resolution_label">Original</string>
+    <string name="output_resolution_label">Output</string>
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="output_resolution_value">%1$d × %2$d</string>
+    <string name="out_of_memory_warning_hint">This size may need more memory than the device can give. The job may fail.</string>
+
+    <string name="progress_template">%d%%</string>
+    <string name="progress_and_estimated_time_template">%1$d%% · about %2$s left</string>
+    <string name="progress_indeterminate">Preparing the model…</string>
+    <string name="execution_time_template">Finished in %1$s</string>
+    <string name="work_success_title">Saved to your gallery</string>
+    <string name="work_success_hint">Find it in Pictures/Salvia.</string>
+    <string name="work_failed_title">Upscaling failed</string>
+
+    <string name="error_create_interpreter">The model could not be loaded. Reinstall the app and try again.</string>
+    <string name="error_no_backend">This device lacks the Vulkan or OpenCL support the model needs.</string>
+    <string name="error_bitmap_lock">The image memory could not be locked for processing. Close other apps and try again.</string>
+    <string name="error_out_of_memory">This image is too large for the free memory. Choose a smaller image or the 2× model.</string>
+    <string name="error_input">This file is not a readable image.</string>
+    <string name="error_save_output">The result could not be saved. Check the free space and try again.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+
+    <string name="permission_denied_title">Permission denied</string>
+    <string name="storage_permission_denied_desc">Please grant permission to write files on the device.</string>
+    <string name="storage_permission_denied_forever_desc">Please grant storage permission in the settings so Salvia can save results.</string>
+    <string name="open_settings_label">Open settings</string>
+
+    <string name="theme_title">Appearance</string>
+    <string name="theme_auto">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="about_section">About</string>
+    <string name="version_title">Version</string>
+    <string name="source_code_title">Source code</string>
+    <string name="source_code_desc">Report a bug or read the code on GitHub</string>
+    <string name="about_credits">Powered by Real-ESRGAN and MNN. Built for fast upscaling on the phone, with no cloud upload.</string>
+
+    <string name="changelog_dialog_title">What\'s new</string>
+    <string name="version_template">Version %1$s</string>
+
+    <string name="upscaling_worker_notification_title">Upscaling %1$s</string>
+    <string name="upscaling_worker_notification_desc">Your device may slow down during the process</string>
+    <string name="upscaling_worker_error_notification_title">An error occurred while upscaling %1$s</string>
+    <string name="upscaling_worker_success_notification_title">%1$s upscaled successfully!</string>
+    <string name="upscaling_worker_success_notification_desc">Click here to open the image</string>
+    <string name="upscaling_worker_progress_notification_channel_name">Upscaling progress</string>
+    <string name="upscaling_worker_result_notification_channel_name">Upscaling result</string>
+</resources>

@@ -1,0 +1,84 @@
+<resources>
+    <string name="app_name">سالویا</string>
+    <string name="app_tagline">UPSXLR</string>
+
+    <string name="time_unit_space">\u0020</string>
+    <string name="word_space">\u0020</string>
+    <plurals name="hour">
+        <item quantity="one">ساعت</item>
+        <item quantity="other">ساعت</item>
+    </plurals>
+    <plurals name="minute">
+        <item quantity="one">دقیقه</item>
+        <item quantity="other">دقیقه</item>
+    </plurals>
+    <plurals name="second">
+        <item quantity="one">ثانیه</item>
+        <item quantity="other">ثانیه</item>
+    </plurals>
+
+    <string name="open">باز کردن</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="close">بستن</string>
+    <string name="cancel">لغو</string>
+    <string name="settings">تنظیمات</string>
+    <string name="back">بازگشت</string>
+
+    <string name="empty_preview_title">هنوز تصویری نیست</string>
+    <string name="empty_preview_hint">یک عکس انتخاب کن تا سالویا با Real-ESRGAN آن را واضح‌تر کند.</string>
+    <string name="choose_image">انتخاب تصویر</string>
+    <string name="change_image">تغییر</string>
+    <string name="upscale_label">بزرگ‌نمایی</string>
+    <string name="untitled_image">تصویر</string>
+
+    <string name="model_section">مدل</string>
+    <string name="format_section">قالب</string>
+    <string name="original_resolution_label">اصلی</string>
+    <string name="output_resolution_label">خروجی</string>
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="output_resolution_value">%1$d × %2$d</string>
+    <string name="out_of_memory_warning_hint">این اندازه ممکن است بیشتر از حافظهٔ آزاد دستگاه باشد و کار ناتمام بماند.</string>
+
+    <string name="progress_template">%d%%</string>
+    <string name="progress_and_estimated_time_template">%1$d%% · حدود %2$s مانده</string>
+    <string name="progress_indeterminate">آماده‌سازی مدل…</string>
+    <string name="execution_time_template">در %1$s تمام شد</string>
+    <string name="work_success_title">در گالری ذخیره شد</string>
+    <string name="work_success_hint">در پوشهٔ Pictures/Salvia پیدا می‌شود.</string>
+    <string name="work_failed_title">بزرگ‌نمایی انجام نشد</string>
+
+    <string name="error_create_interpreter">مدل بارگذاری نشد. برنامه را دوباره نصب کن و امتحان کن.</string>
+    <string name="error_no_backend">این دستگاه Vulkan یا OpenCL لازم برای مدل را ندارد.</string>
+    <string name="error_bitmap_lock">حافظهٔ تصویر قفل نشد. برنامه‌های دیگر را ببند و دوباره امتحان کن.</string>
+    <string name="error_out_of_memory">این تصویر برای حافظهٔ آزاد بزرگ است. تصویر کوچک‌تر یا مدل ۲× را انتخاب کن.</string>
+    <string name="error_input">این فایل تصویر خواندنی نیست.</string>
+    <string name="error_save_output">نتیجه ذخیره نشد. فضای آزاد را بررسی کن و دوباره امتحان کن.</string>
+    <string name="error_unknown">مشکلی پیش آمد. دوباره امتحان کن.</string>
+
+    <string name="permission_denied_title">اجازه داده نشد</string>
+    <string name="storage_permission_denied_desc">برای ذخیرهٔ فایل‌ها اجازه بده.</string>
+    <string name="storage_permission_denied_forever_desc">برای ذخیرهٔ نتیجه، اجازهٔ حافظه را در تنظیمات بده.</string>
+    <string name="open_settings_label">باز کردن تنظیمات</string>
+
+    <string name="theme_title">ظاهر</string>
+    <string name="theme_auto">سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+
+    <string name="about_section">درباره</string>
+    <string name="version_title">نسخه</string>
+    <string name="source_code_title">کد منبع</string>
+    <string name="source_code_desc">گزارش خطا یا دیدن کد در گیت‌هاب</string>
+    <string name="about_credits">با Real-ESRGAN و MNN ساخته شده. بزرگ‌نمایی روی خود گوشی و بدون ارسال به اینترنت.</string>
+
+    <string name="changelog_dialog_title">تازه‌ها</string>
+    <string name="version_template">نسخهٔ %1$s</string>
+
+    <string name="upscaling_worker_notification_title">بزرگ‌نمایی %1$s</string>
+    <string name="upscaling_worker_notification_desc">ممکن است دستگاه در این مدت کند شود</string>
+    <string name="upscaling_worker_error_notification_title">خطا در بزرگ‌نمایی %1$s</string>
+    <string name="upscaling_worker_success_notification_title">%1$s با موفقیت بزرگ‌نمایی شد!</string>
+    <string name="upscaling_worker_success_notification_desc">برای دیدن تصویر اینجا را بزن</string>
+    <string name="upscaling_worker_progress_notification_channel_name">پیشرفت بزرگ‌نمایی</string>
+    <string name="upscaling_worker_result_notification_channel_name">نتیجهٔ بزرگ‌نمایی</string>
+</resources>

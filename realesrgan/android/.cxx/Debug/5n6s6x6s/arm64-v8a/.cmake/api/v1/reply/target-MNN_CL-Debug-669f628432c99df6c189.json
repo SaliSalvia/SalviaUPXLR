@@ -1,0 +1,1361 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "MNN/source/backend/opencl/OFF/arm64-v8a/libMNN_CL.so"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"add_link_options",
+			"target_link_libraries",
+			"add_definitions",
+			"include",
+			"include_directories",
+			"target_include_directories"
+		],
+		"files" : 
+		[
+			"MNN/source/backend/opencl/CMakeLists.txt",
+			"CMakeLists.txt",
+			"MNN/CMakeLists.txt",
+			"MNN/source/backend/cpu/arm/CMakeLists.txt",
+			"MNN/source/backend/cpu/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 39,
+				"parent" : 0
+			},
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 28,
+				"parent" : 2
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 40,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 25,
+				"parent" : 0
+			},
+			{
+				"file" : 2
+			},
+			{
+				"command" : 3,
+				"file" : 2,
+				"line" : 284,
+				"parent" : 6
+			},
+			{
+				"command" : 3,
+				"file" : 2,
+				"line" : 252,
+				"parent" : 6
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 24,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 2,
+				"line" : 164,
+				"parent" : 6
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 23,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 2,
+				"line" : 310,
+				"parent" : 6
+			},
+			{
+				"command" : 4,
+				"file" : 2,
+				"line" : 385,
+				"parent" : 6
+			},
+			{
+				"file" : 4,
+				"parent" : 13
+			},
+			{
+				"command" : 4,
+				"file" : 4,
+				"line" : 26,
+				"parent" : 14
+			},
+			{
+				"file" : 3,
+				"parent" : 15
+			},
+			{
+				"command" : 3,
+				"file" : 3,
+				"line" : 31,
+				"parent" : 16
+			},
+			{
+				"command" : 3,
+				"file" : 2,
+				"line" : 200,
+				"parent" : 6
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 328,
+				"parent" : 6
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 46,
+				"parent" : 0
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fexceptions -frtti -stdlib=libc++ -std=gnu++17 -std=c++11 -g -fstrict-aliasing -ffunction-sections -fdata-sections -ffast-math -fno-rtti -fno-exceptions  -g  -fno-limit-debug-info -fPIC   -fPIC"
+				},
+				{
+					"fragment" : "-std=gnu++11"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 5,
+					"define" : "CL_HPP_TARGET_OPENCL_VERSION=110"
+				},
+				{
+					"backtrace" : 7,
+					"define" : "DEBUG"
+				},
+				{
+					"backtrace" : 8,
+					"define" : "MNN_BUILD_FOR_ANDROID"
+				},
+				{
+					"define" : "MNN_CL_EXPORTS"
+				},
+				{
+					"backtrace" : 7,
+					"define" : "MNN_DEBUG"
+				},
+				{
+					"backtrace" : 9,
+					"define" : "MNN_OPENCL_SVM_ENABLE"
+				},
+				{
+					"backtrace" : 10,
+					"define" : "MNN_SUPPORT_DEPRECATED_OP"
+				},
+				{
+					"backtrace" : 11,
+					"define" : "MNN_USE_LIB_WRAPPER"
+				},
+				{
+					"backtrace" : 12,
+					"define" : "MNN_USE_LOGCAT"
+				},
+				{
+					"backtrace" : 17,
+					"define" : "MNN_USE_NEON"
+				},
+				{
+					"backtrace" : 18,
+					"define" : "MNN_USE_THREAD_POOL"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/include"
+				},
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/source"
+				},
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/express"
+				},
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/tools"
+				},
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/codegen"
+				},
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/schema/current"
+				},
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/3rd_party"
+				},
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/3rd_party/flatbuffers/include"
+				},
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/3rd_party/half"
+				},
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/3rd_party/imageHelper"
+				},
+				{
+					"backtrace" : 19,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/3rd_party/OpenCLHeaders"
+				},
+				{
+					"backtrace" : 20,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/include"
+				},
+				{
+					"backtrace" : 20,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/MNN/source/backend/opencl/schema/current"
+				},
+				{
+					"backtrace" : 20,
+					"path" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core/3rd_party/half"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					1
+				],
+				"standard" : "11"
+			},
+			"sourceIndexes" : 
+			[
+				2,
+				4,
+				6,
+				8,
+				10,
+				12,
+				14,
+				17,
+				19,
+				21,
+				23,
+				25,
+				27,
+				29,
+				31,
+				33,
+				35,
+				37,
+				39,
+				41,
+				43,
+				45,
+				47,
+				49,
+				75,
+				95,
+				97,
+				99,
+				101,
+				103,
+				105,
+				107,
+				109,
+				111,
+				113,
+				115,
+				117,
+				119,
+				121,
+				123,
+				125,
+				127,
+				129,
+				131,
+				133,
+				135,
+				137,
+				139,
+				141,
+				143
+			],
+			"sysroot" : 
+			{
+				"path" : "/tmp/toolchain/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
+			}
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "MNN::@3afb7f80a2cc03404abb"
+		}
+	],
+	"id" : "MNN_CL::@f5162a92ca195184f306",
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "-Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--fatal-warnings -Qunused-arguments -Wl,--no-undefined",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 3,
+				"fragment" : "-Xlinker",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 3,
+				"fragment" : "--hash-style=gnu",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 3,
+				"fragment" : "-Xlinker",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 3,
+				"fragment" : "--build-id=none",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 4,
+				"fragment" : "MNN/OFF/arm64-v8a/libMNN.so",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-llog",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-lm",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-latomic -lm",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX",
+		"sysroot" : 
+		{
+			"path" : "/tmp/toolchain/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
+		}
+	},
+	"name" : "MNN_CL",
+	"nameOnDisk" : "libMNN_CL.so",
+	"paths" : 
+	{
+		"build" : "MNN/source/backend/opencl",
+		"source" : "MNN/source/backend/opencl"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				51,
+				52,
+				53,
+				54,
+				55,
+				56,
+				57,
+				58,
+				59,
+				60,
+				61,
+				62,
+				63,
+				64,
+				65,
+				66,
+				67,
+				68,
+				69,
+				70,
+				71,
+				72,
+				73,
+				74,
+				76,
+				77,
+				78,
+				79,
+				80,
+				81,
+				82,
+				83,
+				84,
+				85,
+				86,
+				87,
+				88,
+				89,
+				90,
+				91,
+				92,
+				93,
+				94,
+				145,
+				147
+			]
+		},
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				2,
+				4,
+				6,
+				8,
+				10,
+				12,
+				14,
+				17,
+				19,
+				21,
+				23,
+				25,
+				27,
+				29,
+				31,
+				33,
+				35,
+				37,
+				39,
+				41,
+				43,
+				45,
+				47,
+				49,
+				75,
+				95,
+				97,
+				99,
+				101,
+				103,
+				105,
+				107,
+				109,
+				111,
+				113,
+				115,
+				117,
+				119,
+				121,
+				123,
+				125,
+				127,
+				129,
+				131,
+				133,
+				135,
+				137,
+				139,
+				141,
+				143
+			]
+		},
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				3,
+				5,
+				7,
+				9,
+				11,
+				13,
+				15,
+				16,
+				18,
+				20,
+				22,
+				24,
+				26,
+				28,
+				30,
+				32,
+				34,
+				36,
+				38,
+				40,
+				42,
+				44,
+				46,
+				48,
+				50,
+				96,
+				98,
+				100,
+				102,
+				104,
+				106,
+				108,
+				110,
+				112,
+				114,
+				116,
+				118,
+				120,
+				122,
+				124,
+				126,
+				128,
+				130,
+				132,
+				134,
+				136,
+				138,
+				140,
+				142,
+				144,
+				146
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/.gitignore",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/CMakeLists.txt",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/core/BufferConvertor.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/core/BufferConvertor.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/core/BufferPool.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/core/BufferPool.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/core/ImageBufferConvertor.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/core/ImageBufferConvertor.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/core/ImagePool.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/core/ImagePool.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/core/OpenCLBackend.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/core/OpenCLBackend.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/core/OpenCLRunningUtils.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/core/OpenCLRunningUtils.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/core/runtime/OpenCLRuntime.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/core/runtime/OpenCLRuntime.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/core/runtime/OpenCLTuneInfo.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/core/runtime/OpenCLWrapper.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/core/runtime/OpenCLWrapper.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/BinaryBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/BinaryBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/ConvBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/ConvBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/ConvBufWinograd.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/ConvBufWinograd.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/DeconvBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/DeconvBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/DepthwiseConvBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/DepthwiseConvBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/GridSampleBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/GridSampleBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/Interp3DBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/Interp3DBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/InterpBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/InterpBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/MatmulBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/MatmulBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/PoolBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/PoolBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/RasterBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/RasterBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/ReductionBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/ReductionBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/ReluBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/ReluBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/ScaleBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/ScaleBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/SoftmaxBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/SoftmaxBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/buffer/UnaryBufExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/buffer/UnaryBufExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/binary.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/binary_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/buffer_convert_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/buffer_to_image.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/conv2d_backprop.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/conv_2d.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/conv_2d_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/convert.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/copy_buffer_to_image2d.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/deconv_2d.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/depthwise_conv2d.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/depthwise_conv2d_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/depthwise_deconv2d.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/gemm.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/gemm_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/grid_sample.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/grid_sample_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/interp.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/interp_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/matmul.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/matmul_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/nearest.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/normalize.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/opencl_codegen.py",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/cl/opencl_program.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/performance.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/pooling.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/pooling_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/raster.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/raster_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/reduction.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/reduction_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/roi_pooling.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/scale.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/scale_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/softmax.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/softmax_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/unary.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/unary_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/winogradTransformDest2_3_1.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/winogradTransformDest2_5_1.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/winogradTransformSource2_3_1.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/winogradTransformSource2_5_1.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/cl/winogradTransform_buf.cl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/CommonExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/CommonExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/Conv2DBackPropFilter.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/Conv2DBackPropFilter.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/ConvExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/ConvExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/ConvWinograd.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/ConvWinograd.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/ConvertExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/ConvertExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/DeconvExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/DeconvExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/DepthwiseConvExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/DepthwiseConvExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/DepthwiseDeconvExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/DepthwiseDeconvExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/EltwiseExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/EltwiseExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/GridSampleExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/GridSampleExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/Interp3DExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/Interp3DExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/InterpExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/InterpExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/MatmulExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/MatmulExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/MultiInputDWConvExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/MultiInputDWConvExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/MultiInputDWDeconvExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/MultiInputDWDeconvExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/NormalizeExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/NormalizeExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/PoolExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/PoolExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/RasterExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/RasterExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/ReductionExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/ReductionExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/ReluExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/ReluExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/RoiPoolingExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/RoiPoolingExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/ScaleExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/ScaleExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/SoftmaxExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/SoftmaxExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/TrainableParamExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/TrainableParamExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "MNN/source/backend/opencl/execution/image/UnaryExecution.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/execution/image/UnaryExecution.hpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/schema/CLCache.fbs",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/schema/current/CLCache_generated.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 1,
+			"path" : "MNN/source/backend/opencl/schema/generate.sh",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "SHARED_LIBRARY"
+}

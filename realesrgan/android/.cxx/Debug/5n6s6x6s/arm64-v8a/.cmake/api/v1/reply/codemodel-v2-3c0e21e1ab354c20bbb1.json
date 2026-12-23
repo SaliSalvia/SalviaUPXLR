@@ -1,0 +1,479 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.6.0"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						26
+					]
+				},
+				{
+					"build" : "MNN",
+					"childIndexes" : 
+					[
+						2,
+						3,
+						4,
+						5,
+						6
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-MNN-Debug-4685861da48d9ec2cc4b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.0"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "MNN",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34
+					]
+				},
+				{
+					"build" : "MNN/source/backend/vulkan",
+					"jsonFile" : "directory-MNN.source.backend.vulkan-Debug-6e9123d5899780974e20.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.0"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "MNN/source/backend/vulkan",
+					"targetIndexes" : 
+					[
+						12
+					]
+				},
+				{
+					"build" : "MNN/source/backend/opencl",
+					"jsonFile" : "directory-MNN.source.backend.opencl-Debug-f0789a7a33c9272cc743.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.0"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "MNN/source/backend/opencl",
+					"targetIndexes" : 
+					[
+						10
+					]
+				},
+				{
+					"build" : "MNN/express",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-MNN.express-Debug-61f2b1ddc0635381e2cf.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.0"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "MNN/express",
+					"targetIndexes" : 
+					[
+						11
+					]
+				},
+				{
+					"build" : "MNN/tools/converter",
+					"jsonFile" : "directory-MNN.tools.converter-Debug-ce10dc470ef83a3db5b6.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.0"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "MNN/tools/converter"
+				},
+				{
+					"build" : "MNN/tools/cv",
+					"jsonFile" : "directory-MNN.tools.cv-Debug-0a823edb36b5eb8661cf.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.0"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "MNN/tools/cv"
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "realesrgan",
+					"targetIndexes" : 
+					[
+						26
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					],
+					"name" : "MNN",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 1,
+					"id" : "GetMNNInfo::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-GetMNNInfo-Debug-c6c44622212542831ccb.json",
+					"name" : "GetMNNInfo",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "MNN::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-MNN-Debug-cee8219f9edc23f7f97a.json",
+					"name" : "MNN",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "MNNARM64::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-MNNARM64-Debug-8f30741f222f3b45f76b.json",
+					"name" : "MNNARM64",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "MNNCPU::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-MNNCPU-Debug-44b1ef0c43bfd976c819.json",
+					"name" : "MNNCPU",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "MNNCV::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-MNNCV-Debug-d1cbc9e739c13e9f800d.json",
+					"name" : "MNNCV",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "MNNCore::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-MNNCore-Debug-9a5f55d2a76ee3c18a48.json",
+					"name" : "MNNCore",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "MNNMath::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-MNNMath-Debug-f1ff2589b8226672d25a.json",
+					"name" : "MNNMath",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "MNNTransform::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-MNNTransform-Debug-8b2c68a3acb6b27c6200.json",
+					"name" : "MNNTransform",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "MNNUtils::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-MNNUtils-Debug-a73e2f6a9c0f1d818b8e.json",
+					"name" : "MNNUtils",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "MNNV2Basic.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-MNNV2Basic.out-Debug-28ad7f346c45f1791565.json",
+					"name" : "MNNV2Basic.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "MNN_CL::@f5162a92ca195184f306",
+					"jsonFile" : "target-MNN_CL-Debug-669f628432c99df6c189.json",
+					"name" : "MNN_CL",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "MNN_Express::@5fee20a5449afcc9952e",
+					"jsonFile" : "target-MNN_Express-Debug-f650e68c5ee2b6bf47bc.json",
+					"name" : "MNN_Express",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "MNN_VK::@1c45388650dc8aee0f15",
+					"jsonFile" : "target-MNN_VK-Debug-d01a5422fa7c4cdf0aae.json",
+					"name" : "MNN_VK",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ModuleBasic.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-ModuleBasic.out-Debug-8b7dd8ba58867449543d.json",
+					"name" : "ModuleBasic.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "SequenceModuleTest.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-SequenceModuleTest.out-Debug-298abdda698ad873c4b8.json",
+					"name" : "SequenceModuleTest.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "aoa_nlu_decoder1.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-aoa_nlu_decoder1.out-Debug-37e13352e5f0c0ca67b4.json",
+					"name" : "aoa_nlu_decoder1.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "aoa_nlu_decoder2.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-aoa_nlu_decoder2.out-Debug-7dad402fe86e3496ca0d.json",
+					"name" : "aoa_nlu_decoder2.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "aoa_nlu_encoder.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-aoa_nlu_encoder.out-Debug-3e0ad2667bbed31bc2a0.json",
+					"name" : "aoa_nlu_encoder.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "backendTest.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-backendTest.out-Debug-d3d6230b0135609adc45.json",
+					"name" : "backendTest.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "checkDir.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-checkDir.out-Debug-e0136c19a0e9c67f98c4.json",
+					"name" : "checkDir.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "checkFile.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-checkFile.out-Debug-0bfad7a10138a09e1bfe.json",
+					"name" : "checkFile.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "checkInvalidValue.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-checkInvalidValue.out-Debug-ada383dcbaa3c63fdfb5.json",
+					"name" : "checkInvalidValue.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "getPerformance.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-getPerformance.out-Debug-be364ac319a87d4d4be5.json",
+					"name" : "getPerformance.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "mergeInplaceForCPU::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-mergeInplaceForCPU-Debug-96495ba6f65bb19cb70c.json",
+					"name" : "mergeInplaceForCPU",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "mobilenetTest.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-mobilenetTest.out-Debug-622b1ed03b746a038d24.json",
+					"name" : "mobilenetTest.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "modelCompare.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-modelCompare.out-Debug-6135f4aa11529e1683f9.json",
+					"name" : "modelCompare.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "realesrgan::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-realesrgan-Debug-4b4115ac3eaebe005e16.json",
+					"name" : "realesrgan",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "testModel.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-testModel.out-Debug-608876f9aa9a80a99adc.json",
+					"name" : "testModel.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "testModelWithDescrisbe.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-testModelWithDescrisbe.out-Debug-35a0c61313ef6ce9337a.json",
+					"name" : "testModelWithDescrisbe.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "testModel_expr.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-testModel_expr.out-Debug-7f1476be94cb4d99bca3.json",
+					"name" : "testModel_expr.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "testTrain.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-testTrain.out-Debug-397a8ab89c68c2a36967.json",
+					"name" : "testTrain.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "timeProfile.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-timeProfile.out-Debug-753d3e59cb0bcbf66040.json",
+					"name" : "timeProfile.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "winogradExample.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-winogradExample.out-Debug-cd0d1f2dac5025223b89.json",
+					"name" : "winogradExample.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "winogradGenerateCL.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-winogradGenerateCL.out-Debug-447dc79203e8e04d8e13.json",
+					"name" : "winogradGenerateCL.out",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "winogradGenerateGLSL.out::@3afb7f80a2cc03404abb",
+					"jsonFile" : "target-winogradGenerateGLSL.out-Debug-09c89b179d903f760d3d.json",
+					"name" : "winogradGenerateGLSL.out",
+					"projectIndex" : 1
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/android/.cxx/Debug/5n6s6x6s/arm64-v8a",
+		"source" : "/workspace/chats/e2ef579154efa8be4ceb160c/realesrgan/core"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

@@ -22,5 +22,6 @@ secrets.properties
 *.dex
 *.hprof
 
-# Local submodule patch worktrees
-upstream/.gradle/
+# Native build intermediates
+**/.cxx/
+.cxx/

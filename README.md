@@ -1,108 +1,82 @@
-<div align="center">
+# Salvia UPSXLR
 
-# Salvia-UPSXLR
-### پروژه مهندسی و تثبیت خط پایه بزرگ‌نمایی تصویر با هوش مصنوعی
+Salvia is an Android app that enlarges and sharpens photos on the phone with
+[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) and
+[MNN](https://github.com/alibaba/MNN). Nothing is uploaded. The work runs in a
+background job and the result lands in `Pictures/Salvia`.
 
-**محیط اندرویدی مبتنی بر SuperImage برای بررسی و توسعه مسیر پردازش تصویر با مدل‌های Real-ESRGAN و Runtime بومی.**
+## Features
 
-![Android](https://img.shields.io/badge/Android-Kotlin%20%7C%20Compose-3DDC84?logo=android&logoColor=white)
-![Native](https://img.shields.io/badge/Native-C%2B%2B17-00599C?logo=cplusplus&logoColor=white)
-![Models](https://img.shields.io/badge/Models-Real--ESRGAN-7F52FF)
-![License](https://img.shields.io/badge/Upstream-GPL--3.0-blue)
+- Three models: 2× Plus, 4× Plus and 4× Plus Anime
+- PNG or JPEG output
+- Progress and result notifications, cancel and retry
+- Light, dark and system themes
+- English and Persian (RTL) interface
+- Receives images shared from other apps
 
-</div>
+## Build
 
----
+The APK is built by GitHub Actions. See [docs/BUILD.md](docs/BUILD.md) for the
+local steps and the workflow details.
 
-## معرفی
+```bash
+./gradlew :app:assembleDebug
+```
 
-**Salvia-UPSXLR** یک مخزن خصوصی برای تثبیت، مستندسازی و توسعه کنترل‌شده یک برنامه اندرویدی بزرگ‌نمایی تصویر با هوش مصنوعی است. خط پایه پروژه از سورس متن‌باز **SuperImage** استفاده می‌کند و ساختار Android، ماژول‌های پردازش Native، مدل‌ها و وابستگی‌های اصلی را از طریق Submoduleهای نسخه‌بندی‌شده نگهداری می‌کند.
+## Layout
 
-هدف این مرحله، حفظ قابلیت بازتولید Build و ثبت دقیق وضعیت upstream و تغییرات اختصاصی است؛ این مخزن در README فعلی خود را محصول مستقل آماده انتشار معرفی نمی‌کند.
+| Path | What it holds |
+| --- | --- |
+| `app/` | Android app: UI, view model, worker, settings |
+| `realesrgan/android/` | Kotlin wrapper for the native library |
+| `realesrgan/core/` | C++ upscaling code and JNI bridge |
+| `shared/` | Models shared between modules |
+| `common-models/` | Small shared helpers |
+| `docs/` | Architecture, build and privacy notes |
 
-## خط پایه فنی
+## Credits
 
-| مشخصه | مقدار مستندشده |
-|---|---|
-| برنامه مبنا | SuperImage نسخه 1.3.4 |
-| نسخه مشتق‌شده ثبت‌شده | 1.3.5 |
-| Package ID پایه | com.zhenxiang.superimage |
-| حداقل / هدف / Compile SDK | 24 / 33 / 33 |
-| ABI مشاهده‌شده | arm64-v8a و armeabi-v7a |
-| رابط کاربری | Kotlin و Jetpack Compose |
-| پردازش پس‌زمینه | AndroidX WorkManager |
-| مدل‌ها | Real-ESRGAN ×2، ×4 و ×4 Anime |
-| Native Runtime | C++17، JNI، MNN و Eigen |
-| مسیر شتاب‌دهی | Vulkan با مسیر جایگزین تعریف‌شده OpenCL |
-| خروجی | PNG و JPEG |
-
-این جدول خط پایه ثبت‌شده در مخزن را توصیف می‌کند؛ پشتیبانی واقعی هر قابلیت باید با Submoduleها، تنظیمات Build و آزمون روی دستگاه تأیید شود.
-
-## معماری مخزن
-
-~~~text
-Salvia-UPSXLR/
-├── upstream/                 # سورس Android در Submodule
-├── docs/
-│   ├── ARCHITECTURE.md       # معماری و جریان داده
-│   ├── REVERSE_ENGINEERING.md# تطبیق شواهد APK و سورس
-│   ├── ROADMAP.md            # نواقص و معیار پذیرش
-│   ├── BUILD.md              # راهنمای آماده‌سازی و Build
-│   └── PRIVACY.md            # حریم خصوصی و تله‌متری
-├── patches/                  # تغییرات قابل ردیابی
-├── scripts/                  # Bootstrap و Build
-└── artifacts/                # فراداده و شواهد Build
-~~~
-
-## آماده‌سازی سورس
-
-برای دریافت مخزن و Submoduleها:
-
-~~~bash
-git clone --recurse-submodules https://github.com/SaliSalvia/Salvia-UPSXLR.git
-cd Salvia-UPSXLR
-git submodule update --init --recursive
-~~~
-
-برای به‌روزرسانی Submoduleها، نسخه و Commit موردنظر را قبل از ثبت تغییر بررسی کنید. به‌روزرسانی بدون Pin کردن نسخه می‌تواند قابلیت بازتولید Build را از بین ببرد.
-
-## ساخت برنامه
-
-راهنمای دقیق ابزارها، نسخه NDK، CMake، SDK و مراحل ساخت در فایل docs/BUILD.md قرار دارد. پروژه بر پایه Gradle و Android Studio ساخته می‌شود و سورس اصلی برنامه از مسیر upstream در دسترس قرار می‌گیرد.
-
-هر Patch باید مستقل، قابل بازبینی و سازگار با نسخه دقیق upstream باشد. تغییر مستقیم در Submodule بدون ثبت Commit و منشأ آن توصیه نمی‌شود.
-
-## راهبرد توسعه
-
-اولویت‌های فنی این مخزن عبارت‌اند از:
-
-1. تثبیت Build قابل بازتولید برای خط پایه.
-2. مستندسازی جریان تصویر از UI تا JNI و Runtime پردازش.
-3. ثبت دقیق تفاوت‌های APK مبنا با سورس و Patchها.
-4. بررسی حافظه، عملکرد و پایداری پردازش روی دستگاه واقعی.
-5. ارزیابی جداگانه مسیر CPU و GPU و رفتار Fallback.
-6. بررسی حریم خصوصی، تله‌متری و مجوزهای وابستگی‌ها.
-7. تعیین معیار پذیرش برای هر قابلیت پیش از اعلام آمادگی انتشار.
-
-## وضعیت و محدودیت‌ها
-
-- این مخزن در وضعیت **تثبیت خط پایه و توسعه** توصیف شده است، نه انتشار نهایی تأییدشده.
-- وجود مدل یا Backend در ساختار پروژه، تضمین‌کننده فعال‌شدن آن روی هر دستگاه نیست.
-- عملکرد GPU به پشتیبانی درایور، ABI، دستگاه و نسخه وابستگی‌ها وابسته است.
-- پیش از مقایسه کیفیت، ورودی و خروجی باید با تنظیمات یکسان و معیارهای قابل تکرار ارزیابی شوند.
-
-## حقوق مؤلف و مجوز
-
-این پروژه مبتنی بر سورس متن‌باز SuperImage با مجوز GNU GPL v3.0 است. حفظ اعلان‌های حقوق مؤلف، مجوز GPL، اعلان‌های وابستگی و شرایط بازتوزیع الزامی است. تغییرات اختصاصی نباید مالکیت کد بالادستی را به‌اشتباه به سازنده این مخزن نسبت دهند.
-
-برای جزئیات، فایل LICENSE و اسناد upstream را بررسی کنید. این مخزن خصوصی است و انتشار آن یا خروجی‌های مشتق‌شده باید با بررسی مجوز و سیاست انتشار انجام شود.
+Based on [SuperImage](https://github.com/Lucchetto/SuperImage) by Zhenxiang Chen
+(GPL-3.0). Real-ESRGAN by Xintao Wang. MNN by Alibaba. This fork keeps the
+same licence; see [LICENSE](LICENSE).
 
 ---
 
-<div align="center">
+## سالویا UPSXLR
 
-**Salvia-UPSXLR — تثبیت فنی پیش از توسعه محصول؛ با منشأ کد و وضعیت شواهد روشن.**
+سالویا یک برنامهٔ اندروید برای بزرگ‌نمایی و واضح‌تر کردن عکس‌ها روی خود گوشی است.
+پردازش با Real-ESRGAN و MNN انجام می‌شود. هیچ تصویری به اینترنت فرستاده نمی‌شود.
+نتیجه در پوشهٔ `Pictures/Salvia` ذخیره می‌شود.
 
-مخزن خصوصی: [SaliSalvia/Salvia-UPSXLR](https://github.com/SaliSalvia/Salvia-UPSXLR)
+### امکانات
 
-</div>
+- سه مدل: ۲× Plus، ۴× Plus و ۴× Anime
+- خروجی PNG یا JPEG
+- نمایش پیشرفت در نوتیفیکیشن، با امکان لغو و تلاش دوباره
+- تم روشن، تیره و هم‌راه با سیستم
+- رابط کاربری انگلیسی و فارسی (راست‌به‌چپ)
+- دریافت عکس از برنامه‌های دیگر با «اشتراک‌گذاری»
+
+### ساخت
+
+فایل APK با GitHub Actions ساخته می‌شود. برای ساخت محلی:
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+### ساختار
+
+| مسیر | محتوا |
+| --- | --- |
+| `app/` | رابط کاربری، ViewModel، کارگر پس‌زمینه و تنظیمات |
+| `realesrgan/android/` | پوشش کاتلین برای کتابخانهٔ بومی |
+| `realesrgan/core/` | کد C++ و پل JNI |
+| `shared/` و `common-models/` | مدل‌های مشترک |
+| `docs/` | معماری، ساخت و حریم خصوصی |
+
+### اعتبارها
+
+این پروژه بر پایهٔ [SuperImage](https://github.com/Lucchetto/SuperImage) ساخته شده
+(Chen Zhenxiang، پروانهٔ GPL-3.0). Real-ESRGAN از Xintao Wang و MNN از Alibaba است.
+پروانهٔ این مخزن هم GPL-3.0 است؛ [LICENSE](LICENSE) را ببینید.
