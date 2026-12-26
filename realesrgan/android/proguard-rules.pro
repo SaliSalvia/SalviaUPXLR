@@ -21,6 +21,9 @@
 #-renamesourcefileattribute SourceFile
 
 # Rules for native calls to Java function
+-keepclassmembers class com.zhenxiang.realesrgan.RealESRGAN {
+    native <methods>;
+}
 -keepclassmembers class com.zhenxiang.realesrgan.JNIProgressTracker {
     void setProgress(float, long);
 }

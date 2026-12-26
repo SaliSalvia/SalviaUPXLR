@@ -18,39 +18,47 @@ import android.os.Build
 import android.os.Environment
 import android.os.SystemClock
 import android.provider.MediaStore
-import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
-import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
-import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
-import androidx.work.workDataOf
+import com.zhenxiang.realesrgan.ComputeBackend
 import com.zhenxiang.realesrgan.JNIProgressTracker
+import com.zhenxiang.realesrgan.PerformanceProfile
 import com.zhenxiang.realesrgan.RealESRGAN
 import com.zhenxiang.realesrgan.UpscalingModel
+import com.zhenxiang.realesrgan.UpscalingResult
+import com.zhenxiang.realesrgan.computeOptimalTileSize
 import com.zhenxiang.superimage.BuildConfig
 import com.zhenxiang.superimage.R
-import com.zhenxiang.superimage.shared.model.DataResult
+import com.zhenxiang.superimage.SuperImageApplication
+import com.zhenxiang.superimage.data.db.HistoryItemEntity
+import com.zhenxiang.superimage.data.db.QueueItemEntity
+import com.zhenxiang.superimage.data.db.QueueStatus
 import com.zhenxiang.superimage.shared.model.OutputFormat
 import com.zhenxiang.superimage.utils.FileUtils
 import com.zhenxiang.superimage.utils.IntentUtils
+import com.zhenxiang.superimage.utils.ThermalLevel
 import com.zhenxiang.superimage.utils.TimeUtils
 import com.zhenxiang.superimage.utils.addFileNameSuffix
 import com.zhenxiang.superimage.utils.compress
 import com.zhenxiang.superimage.utils.replaceFileExtension
+import com.zhenxiang.superimage.utils.saveComparePreview
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.withContext
@@ -58,154 +66,266 @@ import java.io.File
 import kotlin.math.roundToInt
 
 /**
- * Runs Real-ESRGAN on a single image in the background and saves the result to the gallery.
+ * Processes all pending Room queue items sequentially in the background.
+ * Reuses loaded model weights when consecutive items share the same [UpscalingModel]
+ * and monitors device thermals between tiles and items.
  */
 class RealESRGANWorker(
     context: Context,
     params: WorkerParameters
 ) : CoroutineWorker(context, params) {
 
+    private val graph get() = (applicationContext as SuperImageApplication).graph
+    private val repository get() = graph.upscaleRepository
+    private val thermalMonitor get() = graph.thermalMonitor
     private val realESRGAN = RealESRGAN()
     private val notificationManager = NotificationManagerCompat.from(context)
     private val notificationPermissionGranted =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-                ContextCompat.checkSelfPermission(
-                    context,
-                    Manifest.permission.POST_NOTIFICATIONS
-                ) == PackageManager.PERMISSION_GRANTED
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
 
     private val progressNotificationBuilder by lazy {
         NotificationCompat.Builder(applicationContext, PROGRESS_NOTIFICATION_CHANNEL_ID)
     }
 
+    private var cachedModelId: Int? = null
+    private var cachedModelData: ByteArray? = null
+    private var lastProgressDispatchMs: Long = 0L
+
     @SuppressLint("MissingPermission")
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
-        val imageName = inputData.getString(INPUT_IMAGE_NAME_PARAM)
-        val tempFileName = inputData.getString(INPUT_IMAGE_TEMP_FILE_NAME_PARAM)
-        val outputFormat = inputData.getString(OUTPUT_IMAGE_FORMAT_PARAM)?.let(OutputFormat::fromFormatName)
-        val upscalingModel = inputData.getInt(UPSCALING_MODEL_ID_PARAM, Int.MIN_VALUE).let { id ->
-            UpscalingModel.VALUES.firstOrNull { it.id == id }
+        var processedCount = 0
+        var lastErrorCount = 0
+        var lastOutputUri: Uri? = null
+
+        val cacheDir = File(applicationContext.cacheDir, "mnn_cache").apply { mkdirs() }
+        val preferredAutoBackend = runCatching {
+            graph.settingsRepository.settings.first().preferredAutoBackend
+        }.getOrNull()
+
+        try {
+            while (true) {
+                coroutineContext.ensureActive()
+                val item = repository.nextPending() ?: break
+
+                val model = UpscalingModel.VALUES.firstOrNull { it.id == item.modelId }
+                val format = OutputFormat.VALUES.firstOrNull { it.id == item.formatId }
+                val profile = PerformanceProfile.VALUES.firstOrNull { it.id == item.profileId }
+                    ?: PerformanceProfile.BALANCED
+                val backend = ComputeBackend.VALUES.firstOrNull { it.id == item.backendId }
+                    ?: ComputeBackend.AUTO
+
+                if (model == null || format == null) {
+                    repository.markFailed(item.id, InterpreterErrorCodes.UNKNOWN)
+                    lastErrorCount++
+                    continue
+                }
+
+                // Brief inter-item cool-down if device is hot after previous item
+                if (processedCount > 0) {
+                    val cooldown = when (thermalMonitor.currentLevel()) {
+                        ThermalLevel.NORMAL -> 0L
+                        ThermalLevel.WARM -> 350L
+                        ThermalLevel.HOT -> 900L
+                        ThermalLevel.CRITICAL -> 1800L
+                    }
+                    if (cooldown > 0L) delay(cooldown)
+                }
+
+                repository.updateProgress(item.id, JNIProgressTracker.INDETERMINATE_PROGRESS, JNIProgressTracker.INDETERMINATE_TIME)
+                runCatching { setForeground(createForegroundInfo(item.originalFileName)) }
+
+                val startMs = SystemClock.elapsedRealtime()
+                val outcome = try {
+                    processItem(item, model, format, profile, backend, preferredAutoBackend, cacheDir)
+                } catch (e: CancellationException) {
+                    repository.cancelItem(item.id)
+                    throw e
+                } catch (e: OutOfMemoryError) {
+                    ItemOutcome.Failed(InterpreterErrorCodes.OUT_OF_MEMORY)
+                } catch (e: Exception) {
+                    ItemOutcome.Failed(InterpreterErrorCodes.UNKNOWN)
+                }
+                val executionTimeMs = SystemClock.elapsedRealtime() - startMs
+
+                when (outcome) {
+                    is ItemOutcome.Success -> {
+                        val historyItem = HistoryItemEntity(
+                            originalFileName = item.originalFileName,
+                            outputUri = outcome.outputUri.toString(),
+                            beforePreviewPath = outcome.beforePreviewPath,
+                            width = outcome.inputWidth,
+                            height = outcome.inputHeight,
+                            outputWidth = outcome.outputWidth,
+                            outputHeight = outcome.outputHeight,
+                            modelId = model.id,
+                            formatId = format.id,
+                            executionTimeMs = executionTimeMs,
+                            backendUsed = outcome.result.backendUsed,
+                            tileSizeUsed = outcome.result.tileSizeUsed,
+                            thermalThrottled = outcome.result.thermalThrottled
+                        )
+                        repository.markCompleted(item.id, outcome.outputUri.toString(), historyItem)
+                        repository.getTempFile(item.tempFileName).delete()
+                        lastOutputUri = outcome.outputUri
+                        processedCount++
+                    }
+                    is ItemOutcome.Cancelled -> {
+                        repository.cancelItem(item.id)
+                    }
+                    is ItemOutcome.Failed -> {
+                        repository.markFailed(item.id, outcome.errorCode)
+                        lastErrorCount++
+                    }
+                }
+            }
+        } finally {
+            realESRGAN.releaseSessionCache()
+            cachedModelId = null
+            cachedModelData = null
         }
 
-        if (imageName == null || tempFileName == null || outputFormat == null || upscalingModel == null) {
-            return@withContext Result.failure(workDataOf(OUTPUT_ERROR_PARAM to InterpreterErrorCodes.UNKNOWN))
-        }
-
-        val startMillis = SystemClock.elapsedRealtime()
-        val result: DataResult<Uri, Int> = try {
-            process(
-                imageName = imageName,
-                inputFile = RealESRGANWorkerManager.getTempFile(applicationContext, tempFileName),
-                outputFormat = outputFormat,
-                upscalingModel = upscalingModel
-            )
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: OutOfMemoryError) {
-            DataResult.Error(InterpreterErrorCodes.OUT_OF_MEMORY)
-        } catch (e: Exception) {
-            DataResult.Error(InterpreterErrorCodes.UNKNOWN)
-        }
-        val executionTime = SystemClock.elapsedRealtime() - startMillis
-
-        // Only notify when the app is not in the foreground and we may post notifications
         if (
+            (processedCount > 0 || lastErrorCount > 0) &&
             notificationPermissionGranted &&
             !ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
         ) {
             runCatching {
                 notificationManager.notify(
                     RESULT_NOTIFICATION_ID,
-                    buildResultNotification(imageName, result)
+                    buildResultNotification(processedCount, lastErrorCount, lastOutputUri)
                 )
             }
         }
 
-        when (result) {
-            is DataResult.Success -> Result.success(
-                workDataOf(
-                    OUTPUT_FILE_URI_PARAM to result.data.toString(),
-                    OUTPUT_EXECUTION_TIME_PARAM to executionTime
-                )
-            )
-            is DataResult.Error -> Result.failure(
-                workDataOf(OUTPUT_ERROR_PARAM to result.error)
-            )
-        }
+        Result.success()
     }
 
-    private suspend fun process(
-        imageName: String,
-        inputFile: File,
-        outputFormat: OutputFormat,
-        upscalingModel: UpscalingModel
-    ): DataResult<Uri, Int> {
+    private suspend fun processItem(
+        item: QueueItemEntity,
+        model: UpscalingModel,
+        format: OutputFormat,
+        profile: PerformanceProfile,
+        backend: ComputeBackend,
+        preferredAutoBackend: ComputeBackend?,
+        cacheDir: File
+    ): ItemOutcome {
+        val inputFile = repository.getTempFile(item.tempFileName)
         if (!inputFile.isFile) {
-            return DataResult.Error(InterpreterErrorCodes.INPUT_IMAGE)
+            return ItemOutcome.Failed(InterpreterErrorCodes.INPUT_IMAGE)
         }
 
         val bounds = readImageBounds(inputFile)
-            ?: return DataResult.Error(InterpreterErrorCodes.INPUT_IMAGE)
+            ?: return ItemOutcome.Failed(InterpreterErrorCodes.INPUT_IMAGE)
 
-        if (!hasEnoughMemory(bounds.first, bounds.second, upscalingModel.scale)) {
-            return DataResult.Error(InterpreterErrorCodes.OUT_OF_MEMORY)
+        val runtime = Runtime.getRuntime()
+        val availableBytes = runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory())
+        if (!hasEnoughMemory(bounds.first, bounds.second, model.scale, availableBytes)) {
+            return ItemOutcome.Failed(InterpreterErrorCodes.OUT_OF_MEMORY)
         }
 
-        val modelData = loadModelData(upscalingModel)
-            ?: return DataResult.Error(InterpreterErrorCodes.CREATE_INTERPRETER)
+        val modelData = getOrLoadModelData(model)
+        val tileSize = computeOptimalTileSize(bounds.first, bounds.second, profile, availableBytes)
 
         var inputBitmap: Bitmap? = null
         var outputBitmap: Bitmap? = null
+        var beforePreviewPath: String? = null
 
         try {
             val decoded = decodeInputImage(inputFile)
-                ?: return DataResult.Error(InterpreterErrorCodes.INPUT_IMAGE)
+                ?: return ItemOutcome.Failed(InterpreterErrorCodes.INPUT_IMAGE)
             inputBitmap = decoded
 
+            val previewFile = repository.createPreviewFile()
             val scaled = Bitmap.createBitmap(
-                decoded.width * upscalingModel.scale,
-                decoded.height * upscalingModel.scale,
+                decoded.width * model.scale,
+                decoded.height * model.scale,
                 Bitmap.Config.ARGB_8888
             )
             outputBitmap = scaled
 
-            // Creates the notification channel before progress updates are posted
-            runCatching { setForeground(createForegroundInfo(imageName)) }
-
             val progressTracker = JNIProgressTracker()
-            val result = coroutineScope {
+            val (result, previewSaved) = coroutineScope {
+                val previewDeferred = async(Dispatchers.IO) {
+                    runCatching { decoded.saveComparePreview(previewFile) }.getOrDefault(false)
+                }
                 val progressJob = progressTracker.progressFlow
-                    .onEach { updateProgress(it) }
+                    .onEach { updateProgress(item.id, it) }
                     .launchIn(this)
-                try {
-                    realESRGAN.runUpscaling(
-                        progressTracker,
-                        this,
-                        modelData,
-                        upscalingModel.scale,
-                        decoded,
-                        scaled
+                val upscaleResult = try {
+                    realESRGAN.runUpscalingOptimized(
+                        progressTracker = progressTracker,
+                        coroutineScope = this,
+                        modelData = modelData,
+                        scale = model.scale,
+                        inputBitmap = decoded,
+                        outputBitmap = scaled,
+                        tileSize = tileSize,
+                        backend = backend,
+                        profile = profile,
+                        thermalCooldownProvider = { thermalMonitor.cooldownDelayMs(profile) },
+                        modelId = model.id,
+                        preferredAutoBackend = preferredAutoBackend,
+                        cacheDir = cacheDir
                     )
                 } finally {
                     progressJob.cancel()
                 }
+                upscaleResult to previewDeferred.await()
+            }
+            if (previewSaved) {
+                beforePreviewPath = previewFile.absolutePath
             }
 
-            if (result != 0) {
-                return DataResult.Error(result)
+            // Re-check whether user cancelled this specific item mid-flight
+            val currentDbState = repository.getQueueItemById(item.id)
+            if (currentDbState?.status == QueueStatus.CANCELLED) {
+                beforePreviewPath?.let { File(it).delete() }
+                return ItemOutcome.Cancelled
             }
 
-            // A cancelled job must not write a partial image
+            if (result.errorCode != 0) {
+                beforePreviewPath?.let { File(it).delete() }
+                return ItemOutcome.Failed(result.errorCode)
+            }
+
             coroutineContext.ensureActive()
 
-            val outputUri = saveOutputImage(imageName, scaled, outputFormat, upscalingModel)
-                ?: return DataResult.Error(InterpreterErrorCodes.SAVE_OUTPUT)
+            val outputUri = saveOutputImage(item.originalFileName, scaled, format, model)
+                ?: run {
+                    beforePreviewPath?.let { File(it).delete() }
+                    return ItemOutcome.Failed(InterpreterErrorCodes.SAVE_OUTPUT)
+                }
 
-            return DataResult.Success(outputUri)
+            return ItemOutcome.Success(
+                outputUri = outputUri,
+                beforePreviewPath = beforePreviewPath,
+                inputWidth = decoded.width,
+                inputHeight = decoded.height,
+                outputWidth = scaled.width,
+                outputHeight = scaled.height,
+                result = result
+            )
         } finally {
             outputBitmap?.recycle()
             inputBitmap?.recycle()
         }
+    }
+
+    private fun getOrLoadModelData(model: UpscalingModel): ByteArray {
+        val cached = cachedModelData
+        if (cachedModelId == model.id && cached != null) {
+            return cached
+        }
+        val loaded = runCatching {
+            applicationContext.assets.open(model.assetPath).use { it.readBytes() }
+        }.getOrDefault(ByteArray(0))
+        cachedModelId = model.id
+        cachedModelData = loaded
+        return loaded
     }
 
     private fun readImageBounds(file: File): Pair<Int, Int>? {
@@ -218,20 +338,9 @@ class RealESRGANWorker(
         }
     }
 
-    /**
-     * Rough check that the input, output and the model buffers fit in the app heap.
-     */
-    private fun hasEnoughMemory(width: Int, height: Int, scale: Int): Boolean {
+    private fun hasEnoughMemory(width: Int, height: Int, scale: Int, availableBytes: Long): Boolean {
         val requiredBytes = width.toLong() * height.toLong() * 4L * (scale.toLong() * scale + 1L)
-        val runtime = Runtime.getRuntime()
-        val availableBytes = runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory())
-        return requiredBytes <= (availableBytes * 0.8).toLong()
-    }
-
-    private fun loadModelData(upscalingModel: UpscalingModel): ByteArray? = try {
-        applicationContext.assets.open(upscalingModel.assetPath).use { it.readBytes() }
-    } catch (e: Exception) {
-        null
+        return requiredBytes <= (availableBytes * 0.85).toLong()
     }
 
     private fun decodeInputImage(file: File): Bitmap? {
@@ -262,6 +371,7 @@ class RealESRGANWorker(
             progressNotificationBuilder.priority = NotificationCompat.PRIORITY_LOW
         }
 
+        progressNotificationBuilder.clearActions()
         progressNotificationBuilder.apply {
             setTitleAndTicker(
                 applicationContext.getString(R.string.upscaling_worker_notification_title, imageName)
@@ -316,13 +426,14 @@ class RealESRGANWorker(
         }.build()
 
     @SuppressLint("MissingPermission")
-    private suspend fun updateProgress(progress: JNIProgressTracker.Progress) {
-        setProgress(
-            workDataOf(
-                PROGRESS_VALUE_PARAM to progress.value,
-                ESTIMATED_MILLIS_LEFT_PARAM to progress.estimatedMillisLeft
-            )
-        )
+    private suspend fun updateProgress(itemId: Long, progress: JNIProgressTracker.Progress) {
+        val now = SystemClock.elapsedRealtime()
+        val isBoundary = progress.value <= 0f || progress.value >= 100f
+        if (!isBoundary && now - lastProgressDispatchMs < PROGRESS_THROTTLE_MS) {
+            return
+        }
+        lastProgressDispatchMs = now
+        repository.updateProgress(itemId, progress.value, progress.estimatedMillisLeft)
         if (notificationPermissionGranted) {
             runCatching {
                 notificationManager.notify(
@@ -334,10 +445,11 @@ class RealESRGANWorker(
     }
 
     private fun buildResultNotification(
-        imageName: String,
-        result: DataResult<Uri, Int>
+        succeeded: Int,
+        failed: Int,
+        lastOutputUri: Uri?
     ): Notification {
-        val notificationBuilder = NotificationCompat.Builder(applicationContext, RESULT_NOTIFICATION_CHANNEL_ID)
+        val builder = NotificationCompat.Builder(applicationContext, RESULT_NOTIFICATION_CHANNEL_ID)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannelCompat.Builder(
                 RESULT_NOTIFICATION_CHANNEL_ID,
@@ -347,42 +459,31 @@ class RealESRGANWorker(
                 .build()
                 .let { notificationManager.createNotificationChannel(it) }
         } else {
-            notificationBuilder.priority = NotificationCompat.PRIORITY_HIGH
+            builder.priority = NotificationCompat.PRIORITY_HIGH
         }
 
-        if (result is DataResult.Success) {
-            notificationBuilder.apply {
-                setTitleAndTicker(
-                    applicationContext.getString(
-                        R.string.upscaling_worker_success_notification_title,
-                        imageName
-                    )
-                )
-                setSmallIcon(R.drawable.outline_photo_size_select_large_24)
-                setContentText(applicationContext.getString(R.string.upscaling_worker_success_notification_desc))
-                setAutoCancel(true)
-                setContentIntent(
+        val title = if (failed == 0) {
+            applicationContext.getString(R.string.batch_complete_notification_title, succeeded)
+        } else {
+            applicationContext.getString(R.string.batch_complete_with_errors_title, succeeded, failed)
+        }
+        builder.apply {
+            setTitleAndTicker(title)
+            setSmallIcon(R.drawable.outline_photo_size_select_large_24)
+            setContentText(applicationContext.getString(R.string.work_success_hint))
+            setAutoCancel(true)
+            setContentIntent(
+                if (succeeded == 1 && lastOutputUri != null) {
                     IntentUtils.notificationPendingIntent(
                         applicationContext,
-                        IntentUtils.viewImageIntent(result.data)
+                        IntentUtils.viewImageIntent(lastOutputUri)
                     )
-                )
-            }
-        } else {
-            notificationBuilder.apply {
-                setTitleAndTicker(
-                    applicationContext.getString(
-                        R.string.upscaling_worker_error_notification_title,
-                        imageName
-                    )
-                )
-                setSmallIcon(R.drawable.outline_photo_size_select_large_24)
-                setAutoCancel(true)
-                setContentIntent(IntentUtils.mainActivityPendingIntent(applicationContext))
-            }
+                } else {
+                    IntentUtils.mainActivityPendingIntent(applicationContext)
+                }
+            )
         }
-
-        return notificationBuilder.build()
+        return builder.build()
     }
 
     private fun saveOutputImage(
@@ -395,17 +496,19 @@ class RealESRGANWorker(
             .addFileNameSuffix(upscalingModel.fileNameSuffix)
             .replaceFileExtension(outputFormat.formatExtension)
 
+        val quality = if (outputFormat == OutputFormat.JPEG) 95 else 100
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            saveToMediaStore(outputFileName, bitmap, outputFormat)
+            saveToMediaStore(outputFileName, bitmap, outputFormat, quality)
         } else {
-            saveToPublicPictures(outputFileName, bitmap, outputFormat)
+            saveToPublicPictures(outputFileName, bitmap, outputFormat, quality)
         }
     }
 
     private fun saveToMediaStore(
         outputFileName: String,
         bitmap: Bitmap,
-        outputFormat: OutputFormat
+        outputFormat: OutputFormat,
+        quality: Int
     ): Uri? {
         val resolver = applicationContext.contentResolver
         val contentValues = ContentValues().apply {
@@ -422,7 +525,7 @@ class RealESRGANWorker(
             ?: return null
 
         val written = runCatching {
-            resolver.openOutputStream(uri)?.use { bitmap.compress(outputFormat, 100, it) } == true
+            resolver.openOutputStream(uri)?.use { bitmap.compress(outputFormat, quality, it) } == true
         }.getOrDefault(false)
 
         if (!written) {
@@ -439,7 +542,8 @@ class RealESRGANWorker(
     private fun saveToPublicPictures(
         outputFileName: String,
         bitmap: Bitmap,
-        outputFormat: OutputFormat
+        outputFormat: OutputFormat,
+        quality: Int
     ): Uri? {
         val outputDir = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
@@ -454,7 +558,7 @@ class RealESRGANWorker(
 
         val outputFile = FileUtils.newFileAutoSuffix(outputDir, outputFileName)
         val written = runCatching {
-            outputFile.outputStream().use { bitmap.compress(outputFormat, 100, it) }
+            outputFile.outputStream().use { bitmap.compress(outputFormat, quality, it) }
         }.getOrDefault(false)
         if (!written) {
             outputFile.delete()
@@ -470,94 +574,32 @@ class RealESRGANWorker(
         return uri
     }
 
-    data class InputData(
-        val originalFileName: String,
-        val tempFileName: String,
-        val outputFormat: OutputFormat,
-        val upscalingModel: UpscalingModel
-    ) {
-        fun toWorkData(): androidx.work.Data = workDataOf(
-            INPUT_IMAGE_TEMP_FILE_NAME_PARAM to tempFileName,
-            INPUT_IMAGE_NAME_PARAM to originalFileName,
-            OUTPUT_IMAGE_FORMAT_PARAM to outputFormat.formatName,
-            UPSCALING_MODEL_ID_PARAM to upscalingModel.id
-        )
-    }
+    private sealed interface ItemOutcome {
+        data class Success(
+            val outputUri: Uri,
+            val beforePreviewPath: String?,
+            val inputWidth: Int,
+            val inputHeight: Int,
+            val outputWidth: Int,
+            val outputHeight: Int,
+            val result: UpscalingResult
+        ) : ItemOutcome
 
-    sealed interface Progress {
-
-        /**
-         * @param progress progress in range 0 to 100 or [JNIProgressTracker.INDETERMINATE_PROGRESS]
-         * @param estimatedMillisLeft estimated time left in milliseconds
-         */
-        data class Running(val progress: Float, val estimatedMillisLeft: Long) : Progress
-
-        /**
-         * @param outputFileUri the [Uri] of the output image
-         * @param executionTime execution time of the work in milliseconds
-         */
-        data class Success(val outputFileUri: Uri, val executionTime: Long) : Progress
-
-        data class Failed(val error: Int) : Progress
-
-        companion object {
-
-            fun fromWorkInfo(workInfo: WorkInfo): Progress? = when (workInfo.state) {
-                WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED -> Running(
-                    JNIProgressTracker.INDETERMINATE_PROGRESS,
-                    JNIProgressTracker.INDETERMINATE_TIME
-                )
-                WorkInfo.State.RUNNING -> Running(
-                    workInfo.progress.getFloat(
-                        PROGRESS_VALUE_PARAM,
-                        JNIProgressTracker.INDETERMINATE_PROGRESS
-                    ),
-                    workInfo.progress.getLong(
-                        ESTIMATED_MILLIS_LEFT_PARAM,
-                        JNIProgressTracker.INDETERMINATE_TIME
-                    )
-                )
-                WorkInfo.State.SUCCEEDED -> workInfo.outputData
-                    .getString(OUTPUT_FILE_URI_PARAM)
-                    ?.toUri()
-                    ?.let {
-                        Success(
-                            it,
-                            workInfo.outputData.getLong(OUTPUT_EXECUTION_TIME_PARAM, 0)
-                        )
-                    }
-                WorkInfo.State.FAILED -> Failed(
-                    workInfo.outputData.getInt(OUTPUT_ERROR_PARAM, InterpreterErrorCodes.UNKNOWN)
-                )
-                WorkInfo.State.CANCELLED -> null
-            }
-        }
+        data object Cancelled : ItemOutcome
+        data class Failed(val errorCode: Int) : ItemOutcome
     }
 
     companion object {
-
-        private const val INPUT_IMAGE_TEMP_FILE_NAME_PARAM = "input_image_uri"
-        private const val INPUT_IMAGE_NAME_PARAM = "input_image_name"
-        private const val PROGRESS_VALUE_PARAM = "progress"
-        private const val ESTIMATED_MILLIS_LEFT_PARAM = "est_time"
-        private const val OUTPUT_IMAGE_FORMAT_PARAM = "output_format"
-        private const val OUTPUT_FILE_URI_PARAM = "output_uri"
-        private const val OUTPUT_EXECUTION_TIME_PARAM = "exec_time"
-        private const val OUTPUT_ERROR_PARAM = "output_error"
-        private const val UPSCALING_MODEL_ID_PARAM = "model_id"
-
         private const val PROGRESS_NOTIFICATION_CHANNEL_ID = "progress_ch"
         private const val RESULT_NOTIFICATION_CHANNEL_ID = "result_ch"
         private const val PROGRESS_NOTIFICATION_ID = 1
         private const val RESULT_NOTIFICATION_ID = 2
+        private const val PROGRESS_THROTTLE_MS = 150L
 
-        const val OUTPUT_FOLDER_NAME = "Salvia"
+        const val OUTPUT_FOLDER_NAME = "SalviaUPXLR"
     }
 }
 
-/**
- * Error values shared with the native layer.
- */
 object InterpreterErrorCodes {
     const val UNKNOWN = 0
     const val CREATE_INTERPRETER = 1
@@ -581,10 +623,6 @@ private fun NotificationCompat.Builder.setBigContentText(text: String) = apply {
     setStyle(NotificationCompat.BigTextStyle().bigText(text))
 }
 
-/**
- * If EXIF contains transformations to apply return new a bitmap with the transformations and recycle original
- * Otherwise return original bitmap
- */
 private fun Bitmap.transformWithExif(exifInterface: ExifInterface): Bitmap {
     val isFlipped = exifInterface.isFlipped
     val rotationDegrees = exifInterface.rotationDegrees
@@ -606,10 +644,6 @@ private fun Bitmap.transformWithExif(exifInterface: ExifInterface): Bitmap {
     return transformed
 }
 
-/**
- * Real-ESRGAN drops the alpha channel. Draw the image on white first so transparent areas
- * do not turn black.
- */
 private fun Bitmap.flattenOnWhite(): Bitmap {
     val flattened = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
     Canvas(flattened).apply {

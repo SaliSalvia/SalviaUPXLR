@@ -1,39 +1,25 @@
 plugins {
-    kotlin("multiplatform")
-    id("com.android.library")
+    id("java-library")
+    id("org.jetbrains.kotlin.jvm")
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
 }
 
 kotlin {
-    android()
-    jvm("desktop")
-
-    sourceSets {
-        val commonMain by getting {
-            dependencies {
-                api(project(":common-models"))
-            }
-        }
-        val commonTest by getting {
-            dependencies {
-                implementation(kotlin("test"))
-            }
-        }
-        val androidMain by getting
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
     }
 }
 
-android {
-
-    namespace = "com.zhenxiang.superimage.shared"
-    compileSdk = 33
-
-    defaultConfig {
-        minSdk = 24
-        targetSdk = 33
+sourceSets {
+    named("main") {
+        kotlin.srcDirs("src/commonMain/kotlin")
     }
+}
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
+dependencies {
+    api(project(":common-models"))
 }

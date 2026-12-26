@@ -1,6 +1,7 @@
 <resources>
-    <string name="app_name">سالویا</string>
-    <string name="app_tagline">UPSXLR</string>
+    <string name="app_name">SalviaUPXLR</string>
+    <string name="app_subtitle">افزایش کیفیت آفلاین</string>
+    <string name="app_label_title">نام اپلیکیشن</string>
 
     <string name="time_unit_space">\u0020</string>
     <string name="word_space">\u0020</string>
@@ -17,65 +18,130 @@
         <item quantity="other">ثانیه</item>
     </plurals>
 
+    <string name="tab_upscale">بزرگ‌نمایی</string>
+    <string name="tab_queue">صف پردازش</string>
+    <string name="tab_history">تاریخچه</string>
+
     <string name="open">باز کردن</string>
+    <string name="share">اشتراک‌گذاری</string>
+    <string name="delete">حذف</string>
     <string name="retry">تلاش دوباره</string>
     <string name="close">بستن</string>
     <string name="cancel">لغو</string>
+    <string name="cancel_all">لغو همه</string>
+    <string name="clear_finished">پاک کردن تمام‌شده‌ها</string>
+    <string name="clear_all">پاک کردن همه</string>
     <string name="settings">تنظیمات</string>
     <string name="back">بازگشت</string>
+    <string name="reset_zoom">بازنشانی</string>
+    <string name="filter_all">همه</string>
 
-    <string name="empty_preview_title">هنوز تصویری نیست</string>
-    <string name="empty_preview_hint">یک عکس انتخاب کن تا سالویا با Real-ESRGAN آن را واضح‌تر کند.</string>
-    <string name="choose_image">انتخاب تصویر</string>
-    <string name="change_image">تغییر</string>
+    <string name="empty_preview_title">آمادهٔ بزرگ‌نمایی</string>
+    <string name="empty_preview_hint">یک یا چند تصویر انتخاب کن تا SalviaUPXLR آن‌ها را آفلاین با Real-ESRGAN واضح‌تر کند.</string>
+    <string name="choose_images">انتخاب تصاویر</string>
+    <string name="add_more_images">افزودن</string>
+    <string name="batch_selected_count">%1$d تصویر انتخاب شده</string>
     <string name="upscale_label">بزرگ‌نمایی</string>
+    <string name="enqueue_count_label">افزودن %1$d تصویر به صف</string>
+    <string name="enqueued_snackbar">%1$d تصویر به صف اضافه شد</string>
     <string name="untitled_image">تصویر</string>
 
-    <string name="model_section">مدل</string>
-    <string name="format_section">قالب</string>
+    <string name="model_section">مدل پردازش</string>
+    <string name="format_section">قالب خروجی</string>
+    <string name="performance_section">عملکرد و کنترل حرارت</string>
+    <string name="performance_hint">تعادل بین سرعت، اندازه کاشی و مکث هوشمند خنک‌سازی برای جلوگیری از داغ شدن گوشی.</string>
+    <string name="profile_cool">خنک</string>
+    <string name="profile_balanced">متعادل</string>
+    <string name="profile_max_speed">حداکثر سرعت</string>
+
+    <string name="backend_section">شتاب‌دهنده پردازش</string>
+    <string name="backend_hint">حالت خودکار ابتدا Vulkan، سپس OpenCL و در نهایت CPU را امتحان می‌کند.</string>
+    <string name="backend_auto">خودکار</string>
+    <string name="benchmark_run_button">تست سریع سرعت</string>
+    <string name="benchmark_running">در حال آزمایش موتورها…</string>
+    <string name="benchmark_winner_label">برنده حالت خودکار: %1$s (%2$d میلی‌ثانیه)</string>
+    <string name="benchmark_idle_hint">یک تست کوتاه روی تایل ۶۴×۶۴ اجرا کن تا حالت خودکار سریع‌ترین شتاب‌دهنده گوشی تو را انتخاب کند. کش شیدر GPU و تایل پویا تا ۲۵۶ پیکسل فعال است.</string>
+    <string name="benchmark_ms_value">%1$d میلی‌ثانیه</string>
+    <string name="benchmark_fastest_tag">سریع‌ترین</string>
+    <string name="benchmark_error">تست سرعت انجام نشد. دوباره امتحان کن.</string>
+
+    <string name="thermal_normal">خنک</string>
+    <string name="thermal_warm">گرم</string>
+    <string name="thermal_hot">داغ</string>
+    <string name="thermal_cooling">خنک‌سازی</string>
+    <string name="thermal_cooled_tag">مکث حرارتی اعمال شد</string>
+
     <string name="original_resolution_label">اصلی</string>
     <string name="output_resolution_label">خروجی</string>
     <string name="resolution_value">%1$d × %2$d</string>
     <string name="output_resolution_value">%1$d × %2$d</string>
-    <string name="out_of_memory_warning_hint">این اندازه ممکن است بیشتر از حافظهٔ آزاد دستگاه باشد و کار ناتمام بماند.</string>
+    <string name="output_resolution_with_more">%1$d × %2$d (+%3$d)</string>
+    <string name="out_of_memory_warning_hint">این اندازه ممکن است از حافظهٔ آزاد بیشتر باشد. مدل ۲× یا حالت خنک را امتحان کن.</string>
+
+    <string name="queue_summary_title">%1$d از %2$d انجام شده</string>
+    <string name="queue_active_subtitle">%1$d مورد در صف فعال است</string>
+    <string name="queue_idle_subtitle">تمام موارد صف تمام شدند</string>
+    <string name="queue_status_pending">در انتظار پردازش…</string>
+    <string name="queue_status_cancelled">لغو شد</string>
+    <string name="queue_empty_title">صف خالی است</string>
+    <string name="queue_empty_hint">یک یا چند تصویر از تب بزرگ‌نمایی انتخاب کن تا به‌صورت متوالی و آفلاین پردازش شوند.</string>
+
+    <string name="history_empty_title">هنوز خروجی ثبت نشده</string>
+    <string name="history_empty_hint">تصاویر تمام‌شده اینجا نمایش داده می‌شوند تا قبل و بعد را مقایسه کنی.</string>
+    <string name="history_filter_empty">برای این مدل هنوز خروجی ثبت نشده است.</string>
+    <string name="clear_history_title">پاک کردن تاریخچه؟</string>
+    <string name="clear_history_desc">فهرست تاریخچه و پیش‌نمایش‌های مقایسه حذف می‌شوند، اما تصاویر ذخیره‌شده در گالری باقی می‌مانند.</string>
+
+    <string name="compare_action">مقایسه</string>
+    <string name="compare_before_label">اصلی</string>
+    <string name="compare_after_label">بزرگ‌نمایی‌شده</string>
 
     <string name="progress_template">%d%%</string>
     <string name="progress_and_estimated_time_template">%1$d%% · حدود %2$s مانده</string>
     <string name="progress_indeterminate">آماده‌سازی مدل…</string>
     <string name="execution_time_template">در %1$s تمام شد</string>
     <string name="work_success_title">در گالری ذخیره شد</string>
-    <string name="work_success_hint">در پوشهٔ Pictures/Salvia پیدا می‌شود.</string>
+    <string name="work_success_hint">در پوشهٔ Pictures/SalviaUPXLR ذخیره می‌شود.</string>
     <string name="work_failed_title">بزرگ‌نمایی انجام نشد</string>
 
     <string name="error_create_interpreter">مدل بارگذاری نشد. برنامه را دوباره نصب کن و امتحان کن.</string>
-    <string name="error_no_backend">این دستگاه Vulkan یا OpenCL لازم برای مدل را ندارد.</string>
+    <string name="error_no_backend">این دستگاه از Vulkan یا OpenCL سازگار پشتیبانی نمی‌کند.</string>
     <string name="error_bitmap_lock">حافظهٔ تصویر قفل نشد. برنامه‌های دیگر را ببند و دوباره امتحان کن.</string>
-    <string name="error_out_of_memory">این تصویر برای حافظهٔ آزاد بزرگ است. تصویر کوچک‌تر یا مدل ۲× را انتخاب کن.</string>
+    <string name="error_out_of_memory">حافظهٔ آزاد کافی نیست. تصویر کوچک‌تر، مدل ۲× یا حالت خنک را انتخاب کن.</string>
     <string name="error_input">این فایل تصویر خواندنی نیست.</string>
     <string name="error_save_output">نتیجه ذخیره نشد. فضای آزاد را بررسی کن و دوباره امتحان کن.</string>
     <string name="error_unknown">مشکلی پیش آمد. دوباره امتحان کن.</string>
 
     <string name="permission_denied_title">اجازه داده نشد</string>
     <string name="storage_permission_denied_desc">برای ذخیرهٔ فایل‌ها اجازه بده.</string>
-    <string name="storage_permission_denied_forever_desc">برای ذخیرهٔ نتیجه، اجازهٔ حافظه را در تنظیمات بده.</string>
+    <string name="storage_permission_denied_forever_desc">برای ذخیرهٔ نتیجه، اجازهٔ حافظه را در تنظیمات برای SalviaUPXLR فعال کن.</string>
     <string name="open_settings_label">باز کردن تنظیمات</string>
+
+    <string name="language_title">زبان</string>
+    <string name="language_system">سیستم</string>
+    <string name="language_english">English</string>
+    <string name="language_persian">فارسی</string>
 
     <string name="theme_title">ظاهر</string>
     <string name="theme_auto">سیستم</string>
     <string name="theme_light">روشن</string>
     <string name="theme_dark">تیره</string>
 
-    <string name="about_section">درباره</string>
+    <string name="about_section">درباره برنامه</string>
     <string name="version_title">نسخه</string>
-    <string name="source_code_title">کد منبع</string>
-    <string name="source_code_desc">گزارش خطا یا دیدن کد در گیت‌هاب</string>
-    <string name="about_credits">با Real-ESRGAN و MNN ساخته شده. بزرگ‌نمایی روی خود گوشی و بدون ارسال به اینترنت.</string>
+    <string name="creator_credit">ساخته شده توسط سالار فرزانه</string>
+    <string name="source_code_title">مخزن گیت‌هاب</string>
+    <string name="source_code_desc">github.com/SaliSalvia/SalviaUPXLR</string>
+    <string name="about_credits">مبتنی بر Real-ESRGAN و MNN. بزرگ‌نمایی کاملاً آفلاین با کاشی‌بندی تطبیقی و کنترل حرارت.</string>
+    <string name="empty_models_chip">2× Plus · 4× Plus · Anime</string>
 
     <string name="changelog_dialog_title">تازه‌ها</string>
     <string name="version_template">نسخهٔ %1$s</string>
 
     <string name="upscaling_worker_notification_title">بزرگ‌نمایی %1$s</string>
-    <string name="upscaling_worker_notification_desc">ممکن است دستگاه در این مدت کند شود</string>
+    <string name="upscaling_worker_notification_desc">در حال پردازش آفلاین با مدیریت حرارت هوشمند</string>
+    <string name="batch_complete_notification_title">%1$d تصویر بزرگ‌نمایی شد!</string>
+    <string name="batch_complete_with_errors_title">%1$d موفق، %2$d ناموفق</string>
     <string name="upscaling_worker_error_notification_title">خطا در بزرگ‌نمایی %1$s</string>
     <string name="upscaling_worker_success_notification_title">%1$s با موفقیت بزرگ‌نمایی شد!</string>
     <string name="upscaling_worker_success_notification_desc">برای دیدن تصویر اینجا را بزن</string>

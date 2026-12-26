@@ -10,7 +10,8 @@ enum class OutputFormat(
 ): Identifiable<Int> {
 
     JPEG(0, "jpg", "JPEG", "image/jpeg"),
-    PNG(1, "png", "PNG", "image/png");
+    PNG(1, "png", "PNG", "image/png"),
+    WEBP(2, "webp", "WebP", "image/webp");
 
     companion object: Identifiable.EnumCompanion<OutputFormat> {
 

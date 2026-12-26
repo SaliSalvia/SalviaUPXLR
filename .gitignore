@@ -9,6 +9,7 @@ local.properties
 # Signing material and private configuration
 *.jks
 *.keystore
+!debug.keystore.base64
 keystore.properties
 key.properties
 secrets.properties
@@ -25,3 +26,9 @@ secrets.properties
 # Native build intermediates
 **/.cxx/
 .cxx/
+
+# AI Studio / local workspace artifacts
+.aistudio/
+.build-outputs/
+.kotlin/
+public/assets/aistudio/

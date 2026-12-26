@@ -2,22 +2,32 @@ package com.zhenxiang.superimage.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Light palette: warm paper, deep ink, sage accent.
-val Paper = Color(0xFFF4F2EA)
-val PaperRaised = Color(0xFFFDFCF8)
-val Ink = Color(0xFF151B17)
-val InkMuted = Color(0xFF5C665F)
-val Sage = Color(0xFF2E5F46)
-val SageSoft = Color(0xFFE1E9E0)
-val Rule = Color(0xFFD8DAD1)
-val Clay = Color(0xFFA64E27)
+// Shared accents: cosmic violet and glowing ember orange.
+val PureWhite = Color(0xFFFFFFFF)
+val CosmicViolet = Color(0xFF8B5CF6)
+val CosmicVioletDeep = Color(0xFF6D28D9)
+val CosmicVioletBright = Color(0xFFB398FF)
+val EmberOrange = Color(0xFFFF6B2C)
+val EmberOrangeBright = Color(0xFFFF8C54)
+val EmberDeep = Color(0xFF361910)
 
-// Dark palette: near-black green, soft paper ink.
-val Night = Color(0xFF0C110E)
-val NightRaised = Color(0xFF151C18)
-val NightInk = Color(0xFFECEFE7)
-val NightMuted = Color(0xFF9AA79E)
-val NightSage = Color(0xFF8FC6A5)
-val NightSageSoft = Color(0xFF1F2E27)
-val NightRule = Color(0xFF2B352F)
-val NightClay = Color(0xFFEFA87F)
+// Dark palette: charcoal black, cosmic violet, glowing ember.
+val CharcoalDeep = Color(0xFF0D0D12)
+val CharcoalSurface = Color(0xFF15151D)
+val CharcoalElevated = Color(0xFF1E1C28)
+val CharcoalOutline = Color(0xFF312C42)
+val CharcoalScrim = Color(0xFF07060A)
+val AshWhite = Color(0xFFF3F0FA)
+val AshMuted = Color(0xFFA39DB8)
+val CosmicVioletSoft = Color(0xFF251B3E)
+
+// Light palette: soft violet-tinted alabaster, royal violet, burnt ember.
+val AlabasterViolet = Color(0xFFF6F4FB)
+val LightSurface = Color(0xFFFFFFFF)
+val LightElevated = Color(0xFFECE6F7)
+val LightOutline = Color(0xFFD9D0EA)
+val LightInk = Color(0xFF181423)
+val LightMuted = Color(0xFF5D5473)
+val LightVioletSoft = Color(0xFFE7DFFC)
+val LightEmber = Color(0xFFDC4A12)
+val LightEmberSoft = Color(0xFFFFE9E0)

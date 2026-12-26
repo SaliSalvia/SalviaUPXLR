@@ -1,12 +1,18 @@
 plugins {
     id 'com.android.library'
-    id 'org.jetbrains.kotlin.android'
 }
+
+def hasNativeSubmodules =
+        file('../core/MNN/CMakeLists.txt').exists() &&
+        file('../core/eigen/Eigen/Core').exists()
 
 android {
     namespace 'com.zhenxiang.realesrgan'
     compileSdk 33
-    ndkVersion '23.1.7779620'
+
+    if (hasNativeSubmodules) {
+        ndkVersion '23.1.7779620'
+    }
 
     defaultConfig {
         minSdk 24
@@ -14,12 +20,25 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
+
+        if (hasNativeSubmodules) {
+            ndk {
+                abiFilters 'arm64-v8a', 'armeabi-v7a'
+            }
+            externalNativeBuild {
+                cmake {
+                    cppFlags '-std=gnu++17'
+                    arguments '-DANDROID_STL=c++_shared', '-DMNN_VULKAN=ON', '-DMNN_OPENCL=ON'
+                }
+            }
+        }
+    }
+
+    if (hasNativeSubmodules) {
         externalNativeBuild {
             cmake {
-                arguments "-DANDROID_ARM_NEON=TRUE", "-DANDROID_STL=c++_shared"
-                abiFilters 'armeabi-v7a', 'arm64-v8a'
-                cppFlags ""
-                targets "realesrgan", "MNN", "MNN_VK", "MNN_CL"
+                path file('../core/CMakeLists.txt')
+                version '3.22.1'
             }
         }
     }
@@ -30,25 +49,20 @@ android {
             consumerProguardFiles 'proguard-rules.pro'
         }
     }
-    externalNativeBuild {
-        cmake {
-            path "../core/CMakeLists.txt"
-            version "3.22.1"
-        }
-    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
-    kotlinOptions {
-        jvmTarget = '1.8'
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
     }
 }
 
 dependencies {
-
     implementation project(path: ':common-models')
-
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4")
 
     testImplementation 'junit:junit:4.13.2'

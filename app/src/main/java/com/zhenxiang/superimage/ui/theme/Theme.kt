@@ -6,80 +6,85 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.view.WindowCompat
+import java.util.Locale
 
 private val LightColors = lightColorScheme(
-    primary = Sage,
-    onPrimary = PaperRaised,
-    primaryContainer = SageSoft,
-    onPrimaryContainer = Ink,
-    secondary = Ink,
-    onSecondary = PaperRaised,
-    secondaryContainer = PaperRaised,
-    onSecondaryContainer = Ink,
-    tertiary = Clay,
-    onTertiary = PaperRaised,
-    tertiaryContainer = PaperRaised,
-    onTertiaryContainer = Ink,
-    error = Clay,
-    onError = PaperRaised,
-    errorContainer = PaperRaised,
-    onErrorContainer = Clay,
-    background = Paper,
-    onBackground = Ink,
-    surface = PaperRaised,
-    onSurface = Ink,
-    surfaceVariant = SageSoft,
-    onSurfaceVariant = InkMuted,
-    outline = Rule,
-    outlineVariant = Rule,
-    inverseSurface = Ink,
-    inverseOnSurface = PaperRaised,
-    inversePrimary = NightSage,
-    scrim = Color.Black,
+    primary = CosmicVioletDeep,
+    onPrimary = PureWhite,
+    primaryContainer = LightVioletSoft,
+    onPrimaryContainer = LightInk,
+    secondary = CosmicViolet,
+    onSecondary = PureWhite,
+    secondaryContainer = LightVioletSoft,
+    onSecondaryContainer = LightInk,
+    tertiary = LightEmber,
+    onTertiary = PureWhite,
+    tertiaryContainer = LightEmberSoft,
+    onTertiaryContainer = LightEmber,
+    error = LightEmber,
+    onError = PureWhite,
+    errorContainer = LightEmberSoft,
+    onErrorContainer = LightEmber,
+    background = AlabasterViolet,
+    onBackground = LightInk,
+    surface = LightSurface,
+    onSurface = LightInk,
+    surfaceVariant = LightElevated,
+    onSurfaceVariant = LightMuted,
+    outline = LightOutline,
+    outlineVariant = LightOutline,
+    inverseSurface = LightInk,
+    inverseOnSurface = LightSurface,
+    inversePrimary = CosmicVioletBright,
+    scrim = CharcoalScrim,
 )
 
 private val DarkColors = darkColorScheme(
-    primary = NightSage,
-    onPrimary = Night,
-    primaryContainer = NightSageSoft,
-    onPrimaryContainer = NightInk,
-    secondary = NightInk,
-    onSecondary = Night,
-    secondaryContainer = NightRaised,
-    onSecondaryContainer = NightInk,
-    tertiary = NightClay,
-    onTertiary = Night,
-    tertiaryContainer = NightRaised,
-    onTertiaryContainer = NightInk,
-    error = NightClay,
-    onError = Night,
-    errorContainer = NightRaised,
-    onErrorContainer = NightClay,
-    background = Night,
-    onBackground = NightInk,
-    surface = NightRaised,
-    onSurface = NightInk,
-    surfaceVariant = NightSageSoft,
-    onSurfaceVariant = NightMuted,
-    outline = NightRule,
-    outlineVariant = NightRule,
-    inverseSurface = NightInk,
-    inverseOnSurface = Night,
-    inversePrimary = Sage,
-    scrim = Color.Black,
+    primary = CosmicViolet,
+    onPrimary = PureWhite,
+    primaryContainer = CosmicVioletSoft,
+    onPrimaryContainer = AshWhite,
+    secondary = CosmicVioletBright,
+    onSecondary = CharcoalDeep,
+    secondaryContainer = CosmicVioletSoft,
+    onSecondaryContainer = AshWhite,
+    tertiary = EmberOrange,
+    onTertiary = PureWhite,
+    tertiaryContainer = EmberDeep,
+    onTertiaryContainer = EmberOrangeBright,
+    error = EmberOrangeBright,
+    onError = CharcoalDeep,
+    errorContainer = EmberDeep,
+    onErrorContainer = EmberOrangeBright,
+    background = CharcoalDeep,
+    onBackground = AshWhite,
+    surface = CharcoalSurface,
+    onSurface = AshWhite,
+    surfaceVariant = CharcoalElevated,
+    onSurfaceVariant = AshMuted,
+    outline = CharcoalOutline,
+    outlineVariant = CharcoalOutline,
+    inverseSurface = AshWhite,
+    inverseOnSurface = CharcoalDeep,
+    inversePrimary = CosmicVioletBright,
+    scrim = CharcoalScrim,
 )
 
 @Composable
 fun SalviaTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    isPersian: Boolean = Locale.getDefault().language == "fa",
     content: @Composable () -> Unit
 ) {
     val colors = if (darkTheme) DarkColors else LightColors
     val view = LocalView.current
+    val layoutDirection = if (isPersian) LayoutDirection.Rtl else LayoutDirection.Ltr
 
     if (!view.isInEditMode) {
         SideEffect {
@@ -94,10 +99,12 @@ fun SalviaTheme(
         }
     }
 
-    MaterialTheme(
-        colorScheme = colors,
-        typography = SalviaTypography,
-        shapes = Shapes,
-        content = content
-    )
+    CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+        MaterialTheme(
+            colorScheme = colors,
+            typography = salviaTypography(isPersian),
+            shapes = Shapes,
+            content = content
+        )
+    }
 }

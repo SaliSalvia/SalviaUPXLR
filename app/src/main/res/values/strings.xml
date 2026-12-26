@@ -1,6 +1,7 @@
 <resources>
-    <string name="app_name">Salvia</string>
-    <string name="app_tagline">UPSXLR</string>
+    <string name="app_name">SalviaUPXLR</string>
+    <string name="app_subtitle">OFFLINE AI UPSCALER</string>
+    <string name="app_label_title">App name</string>
 
     <string name="time_unit_space">\u0020</string>
     <string name="word_space">\u0020</string>
@@ -17,48 +18,109 @@
         <item quantity="other">secs</item>
     </plurals>
 
+    <string name="tab_upscale">Upscale</string>
+    <string name="tab_queue">Queue</string>
+    <string name="tab_history">History</string>
+
     <string name="open">Open</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
     <string name="retry">Retry</string>
     <string name="close">Close</string>
     <string name="cancel">Cancel</string>
+    <string name="cancel_all">Cancel all</string>
+    <string name="clear_finished">Clear done</string>
+    <string name="clear_all">Clear all</string>
     <string name="settings">Settings</string>
     <string name="back">Back</string>
+    <string name="reset_zoom">Reset</string>
+    <string name="filter_all">All</string>
 
-    <string name="empty_preview_title">No image yet</string>
-    <string name="empty_preview_hint">Pick a photo and Salvia will sharpen it with Real-ESRGAN.</string>
-    <string name="choose_image">Choose image</string>
-    <string name="change_image">Change</string>
+    <string name="empty_preview_title">Ready to upscale</string>
+    <string name="empty_preview_hint">Pick one or more photos and SalviaUPXLR sharpens them offline with Real-ESRGAN.</string>
+    <string name="choose_images">Choose photos</string>
+    <string name="add_more_images">Add more</string>
+    <string name="batch_selected_count">%1$d photos selected</string>
     <string name="upscale_label">Upscale</string>
+    <string name="enqueue_count_label">Queue %1$d photos</string>
+    <string name="enqueued_snackbar">Added %1$d photo(s) to queue</string>
     <string name="untitled_image">image</string>
 
     <string name="model_section">Model</string>
     <string name="format_section">Format</string>
+    <string name="performance_section">Performance &amp; thermal</string>
+    <string name="performance_hint">Balances speed, tile size, and smart cooling pauses to avoid overheating.</string>
+    <string name="profile_cool">Cool</string>
+    <string name="profile_balanced">Balanced</string>
+    <string name="profile_max_speed">Max</string>
+
+    <string name="backend_section">Compute backend</string>
+    <string name="backend_hint">Auto tries Vulkan GPU first, then OpenCL, then CPU.</string>
+    <string name="backend_auto">Auto</string>
+    <string name="benchmark_run_button">Quick speed test</string>
+    <string name="benchmark_running">Testing backends…</string>
+    <string name="benchmark_winner_label">Fastest for Auto: %1$s (%2$d ms)</string>
+    <string name="benchmark_idle_hint">Run a quick 64×64 tile test so Auto picks the fastest backend on your device. Uses cached GPU shaders and dynamic tiles up to 256px.</string>
+    <string name="benchmark_ms_value">%1$d ms</string>
+    <string name="benchmark_fastest_tag">Fastest</string>
+    <string name="benchmark_error">Speed test failed. Please try again.</string>
+
+    <string name="thermal_normal">Cool</string>
+    <string name="thermal_warm">Warm</string>
+    <string name="thermal_hot">Hot</string>
+    <string name="thermal_cooling">Cooling</string>
+    <string name="thermal_cooled_tag">Thermal pause applied</string>
+
     <string name="original_resolution_label">Original</string>
     <string name="output_resolution_label">Output</string>
     <string name="resolution_value">%1$d × %2$d</string>
     <string name="output_resolution_value">%1$d × %2$d</string>
-    <string name="out_of_memory_warning_hint">This size may need more memory than the device can give. The job may fail.</string>
+    <string name="output_resolution_with_more">%1$d × %2$d (+%3$d)</string>
+    <string name="out_of_memory_warning_hint">Large output size may exceed free memory. Try 2× Plus or Cool mode.</string>
+
+    <string name="queue_summary_title">%1$d of %2$d completed</string>
+    <string name="queue_active_subtitle">%1$d active in batch queue</string>
+    <string name="queue_idle_subtitle">All queued jobs finished</string>
+    <string name="queue_status_pending">Waiting in queue…</string>
+    <string name="queue_status_cancelled">Cancelled</string>
+    <string name="queue_empty_title">Queue is empty</string>
+    <string name="queue_empty_hint">Select one or multiple images on Upscale to process them sequentially offline.</string>
+
+    <string name="history_empty_title">No outputs yet</string>
+    <string name="history_empty_hint">Finished upscales appear here for pixel-level before/after comparison.</string>
+    <string name="history_filter_empty">No outputs found for this model filter.</string>
+    <string name="clear_history_title">Clear history?</string>
+    <string name="clear_history_desc">This removes the local history list and comparison previews. Saved gallery images stay intact.</string>
+
+    <string name="compare_action">Compare</string>
+    <string name="compare_before_label">Original</string>
+    <string name="compare_after_label">Upscaled</string>
 
     <string name="progress_template">%d%%</string>
     <string name="progress_and_estimated_time_template">%1$d%% · about %2$s left</string>
-    <string name="progress_indeterminate">Preparing the model…</string>
+    <string name="progress_indeterminate">Preparing model…</string>
     <string name="execution_time_template">Finished in %1$s</string>
-    <string name="work_success_title">Saved to your gallery</string>
-    <string name="work_success_hint">Find it in Pictures/Salvia.</string>
+    <string name="work_success_title">Saved to gallery</string>
+    <string name="work_success_hint">Saved in Pictures/SalviaUPXLR.</string>
     <string name="work_failed_title">Upscaling failed</string>
 
     <string name="error_create_interpreter">The model could not be loaded. Reinstall the app and try again.</string>
-    <string name="error_no_backend">This device lacks the Vulkan or OpenCL support the model needs.</string>
-    <string name="error_bitmap_lock">The image memory could not be locked for processing. Close other apps and try again.</string>
-    <string name="error_out_of_memory">This image is too large for the free memory. Choose a smaller image or the 2× model.</string>
+    <string name="error_no_backend">This device lacks compatible Vulkan or OpenCL support.</string>
+    <string name="error_bitmap_lock">Image memory could not be locked. Close other apps and try again.</string>
+    <string name="error_out_of_memory">Not enough free memory. Choose a smaller image, 2× Plus, or Cool mode.</string>
     <string name="error_input">This file is not a readable image.</string>
-    <string name="error_save_output">The result could not be saved. Check the free space and try again.</string>
+    <string name="error_save_output">Could not save the result. Check free storage and try again.</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
 
     <string name="permission_denied_title">Permission denied</string>
     <string name="storage_permission_denied_desc">Please grant permission to write files on the device.</string>
-    <string name="storage_permission_denied_forever_desc">Please grant storage permission in the settings so Salvia can save results.</string>
+    <string name="storage_permission_denied_forever_desc">Please grant storage permission in settings so SalviaUPXLR can save results.</string>
     <string name="open_settings_label">Open settings</string>
+
+    <string name="language_title">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_english">English</string>
+    <string name="language_persian">فارسی</string>
 
     <string name="theme_title">Appearance</string>
     <string name="theme_auto">System</string>
@@ -67,18 +129,22 @@
 
     <string name="about_section">About</string>
     <string name="version_title">Version</string>
-    <string name="source_code_title">Source code</string>
-    <string name="source_code_desc">Report a bug or read the code on GitHub</string>
-    <string name="about_credits">Powered by Real-ESRGAN and MNN. Built for fast upscaling on the phone, with no cloud upload.</string>
+    <string name="creator_credit">Made by Salar Farzaneh</string>
+    <string name="source_code_title">GitHub Repository</string>
+    <string name="source_code_desc">github.com/SaliSalvia/SalviaUPXLR</string>
+    <string name="about_credits">Powered by Real-ESRGAN and MNN. Fully offline on-device upscaling with adaptive tiles and thermal safety.</string>
+    <string name="empty_models_chip">2× Plus · 4× Plus · Anime</string>
 
     <string name="changelog_dialog_title">What\'s new</string>
     <string name="version_template">Version %1$s</string>
 
     <string name="upscaling_worker_notification_title">Upscaling %1$s</string>
-    <string name="upscaling_worker_notification_desc">Your device may slow down during the process</string>
-    <string name="upscaling_worker_error_notification_title">An error occurred while upscaling %1$s</string>
+    <string name="upscaling_worker_notification_desc">Processing offline with smart thermal control</string>
+    <string name="batch_complete_notification_title">%1$d image(s) upscaled!</string>
+    <string name="batch_complete_with_errors_title">%1$d succeeded, %2$d failed</string>
+    <string name="upscaling_worker_error_notification_title">Error upscaling %1$s</string>
     <string name="upscaling_worker_success_notification_title">%1$s upscaled successfully!</string>
-    <string name="upscaling_worker_success_notification_desc">Click here to open the image</string>
+    <string name="upscaling_worker_success_notification_desc">Tap to view your upscaled photo</string>
     <string name="upscaling_worker_progress_notification_channel_name">Upscaling progress</string>
     <string name="upscaling_worker_result_notification_channel_name">Upscaling result</string>
 </resources>

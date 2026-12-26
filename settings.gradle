@@ -12,7 +12,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Salvia-UPSXLR"
+rootProject.name = "SalviaUPXLR"
 include ':app'
 include ':common-models'
 include ':shared'

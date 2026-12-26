@@ -22,6 +22,17 @@ object IntentUtils {
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 
+    fun shareImageIntent(uri: Uri, title: String): Intent {
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = MimeType.IMAGE
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        return Intent.createChooser(send, title).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    }
+
     fun appSettingsIntent(context: Context) = Intent(
         Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
         Uri.fromParts("package", context.packageName, null)
@@ -44,5 +55,6 @@ inline fun <reified T : Parcelable> Intent.getParcelableExtraCompat(
 ): T? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
     getParcelableExtra(name, T::class.java)
 } else {
+    @Suppress("DEPRECATION")
     getParcelableExtra(name)
 }

@@ -5,7 +5,7 @@ set -euo pipefail
 
 APK="${1:?usage: verify-apk.sh <path-to-apk> [debug|release]}"
 VARIANT="${2:-release}"
-BUILD_TOOLS_VERSION="${BUILD_TOOLS_VERSION:-33.0.2}"
+BUILD_TOOLS_VERSION="${BUILD_TOOLS_VERSION:-36.0.0}"
 
 fail() {
     echo "FAIL: $*" >&2
@@ -14,13 +14,24 @@ fail() {
 
 [ -f "$APK" ] || fail "APK not found: $APK"
 
-# Find aapt in the SDK, then on PATH
+# Find aapt in the SDK (preferred version first, then newest installed), then on PATH
 AAPT="${AAPT:-}"
 if [ -z "$AAPT" ]; then
     for SDK_ROOT in "${ANDROID_SDK_ROOT:-}" "${ANDROID_HOME:-}" "${ANDROID_SDK:-}" /usr/local/lib/android/sdk; do
         if [ -n "$SDK_ROOT" ] && [ -x "$SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION/aapt" ]; then
             AAPT="$SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION/aapt"
             break
+        fi
+    done
+fi
+if [ -z "$AAPT" ]; then
+    for SDK_ROOT in "${ANDROID_SDK_ROOT:-}" "${ANDROID_HOME:-}" "${ANDROID_SDK:-}" /usr/local/lib/android/sdk; do
+        if [ -n "$SDK_ROOT" ] && [ -d "$SDK_ROOT/build-tools" ]; then
+            CANDIDATE="$(ls -1 "$SDK_ROOT/build-tools" 2>/dev/null | sort -V | tail -n 1 || true)"
+            if [ -n "$CANDIDATE" ] && [ -x "$SDK_ROOT/build-tools/$CANDIDATE/aapt" ]; then
+                AAPT="$SDK_ROOT/build-tools/$CANDIDATE/aapt"
+                break
+            fi
         fi
     done
 fi
@@ -74,4 +85,4 @@ done
 
 printf '%s\n' "$CONTENTS" | grep -q "assets/changelog.txt" || fail "missing changelog asset"
 
-echo "OK: APK matches the Salvia 2.0.0 spec"
+echo "OK: APK matches the SalviaUPXLR 2.0.0 spec"
